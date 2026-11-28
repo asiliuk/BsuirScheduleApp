@@ -4,7 +4,7 @@ import Favorites
 import SwiftUI
 
 @Reducer
-struct ContentFeature {
+struct FreeLoveFeature {
     @ObservableState
     struct State: Equatable {
         @Shared(.freeLoveHighScore) var highScore

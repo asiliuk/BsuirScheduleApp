@@ -25,8 +25,8 @@ struct RootView: View {
             }
 
             Tab {
-                ContentView(
-                    store: store.scope(\.content, action: \.content)
+                FreeLoveView(
+                    store: store.scope(\.freeLove, action: \.freeLove)
                 )
             }
         }

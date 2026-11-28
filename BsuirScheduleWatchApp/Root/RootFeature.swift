@@ -8,14 +8,14 @@ struct RootFeature {
         var pinned = PinnedFeature.State()
         var groups = GroupsFeature.State()
         var lecturers = LecturersFeature.State()
-        var content = ContentFeature.State()
+        var freeLove = FreeLoveFeature.State()
     }
 
     enum Action {
         case pinned(PinnedFeature.Action)
         case groups(GroupsFeature.Action)
         case lecturers(LecturersFeature.Action)
-        case content(ContentFeature.Action)
+        case freeLove(FreeLoveFeature.Action)
     }
 
     var body: some Reducer<State, Action> {
@@ -31,8 +31,8 @@ struct RootFeature {
             LecturersFeature()
         }
 
-        Scope(\.content, action: \.content) {
-            ContentFeature()
+        Scope(\.freeLove, action: \.freeLove) {
+            FreeLoveFeature()
         }
     }
 }
