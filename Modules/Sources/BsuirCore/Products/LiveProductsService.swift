@@ -84,6 +84,12 @@ final class LiveProductsService {
     }
 
     private func updatePremiumStateIfNeeded() {
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["FORCE_PREMIUM"] == "1" {
+            $isPremiumUser.withLock { $0 = true }
+            return
+        }
+        #endif
         let isCurrentlyPremium = purchasedProductIds.contains(SubscriptionID.yearly.rawValue)
         DispatchQueue.main.async { [$isPremiumUser, widgetService] in
             if isCurrentlyPremium != $isPremiumUser.wrappedValue {
