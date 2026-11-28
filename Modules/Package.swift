@@ -35,6 +35,9 @@ let package = Package(
         .library(
             name: "LoadableFeature",
             targets: ["LoadableFeature"]),
+        .library(
+            name: "WatchSyncLive",
+            targets: ["WatchSyncLive"]),
     ],
     dependencies: [
          .package(url: "https://github.com/onevcat/Kingfisher.git", from: "8.0.0"),
@@ -58,6 +61,7 @@ let package = Package(
                 "GroupsFeature", "LecturersFeature", "SettingsFeature",
                 "Deeplinking", "Favorites",
                 "ScheduleCore", "BsuirApi", "BsuirUI",
+                "WatchSyncLive",
                 .tca
             ],
             swiftSettings: .bsuirDefaults,
@@ -116,6 +120,11 @@ let package = Package(
         .target(
             name: "AppIcons",
             dependencies: ["BsuirCore", .dependencies, .casePaths],
+            swiftSettings: .bsuirDefaults,
+        ),
+        .target(
+            name: "WatchSyncLive",
+            dependencies: ["BsuirCore", "BsuirUI", "Favorites", .dependencies],
             swiftSettings: .bsuirDefaults,
         ),
         // MARK: - Core

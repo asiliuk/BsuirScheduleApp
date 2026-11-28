@@ -5,7 +5,6 @@ import Dependencies
 import WatchKit
 import BsuirUI
 import Kingfisher
-import Favorites
 
 @main
 struct BsuirScheduleWatchApp: App {
@@ -30,7 +29,6 @@ final class WatchAppDelegate: NSObject, WKApplicationDelegate {
         prepareDependencies {
             $0.imageCache = .default
             $0.defaultAppStorage = .asiliukShared
-            $0.userDefaultsWatchSync = .live(defaults: $0.defaultAppStorage, keys: StorageKeys.watchSyncKeys)
         }
 
         @Dependency(\.productsService) var productsService
@@ -48,19 +46,3 @@ final class WatchAppDelegate: NSObject, WKApplicationDelegate {
         userDefaultsWatchSync.handle(backgroundTasks)
     }
 }
-
-private extension StorageKeys {
-    static var watchSyncKeys: Set<String> {
-        let favoritesKeys = [
-           pinnedScheduleKey,
-           favoriteGroupNamesKey,
-           favoriteLecturerIDsKey,
-           freeLoveHighScoreKey,
-        ]
-
-        let pairUIKeys = [pairFormAlwaysShowIconKey] + pairViewFormColorKeys
-
-        return Set(favoritesKeys + pairUIKeys)
-    }
-}
-

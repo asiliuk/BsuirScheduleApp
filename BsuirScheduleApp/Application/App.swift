@@ -4,7 +4,6 @@ import BsuirCore
 import BsuirApi
 import BsuirUI
 import ComposableArchitecture
-import Favorites
 
 @main
 struct App: SwiftUI.App {
@@ -36,7 +35,6 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
         prepareDependencies {
             $0.imageCache = .default
             $0.defaultAppStorage = .asiliukShared
-            $0.userDefaultsWatchSync = .live(defaults: $0.defaultAppStorage, keys: StorageKeys.watchSyncKeys)
 
             #if DEBUG
             if isTestingEnabled {
@@ -70,20 +68,7 @@ private extension AppDelegate {
     }
 }
 
-private extension StorageKeys {
-    static var watchSyncKeys: Set<String> {
-        let favoritesKeys = [
-           pinnedScheduleKey,
-           favoriteGroupNamesKey,
-           favoriteLecturerIDsKey,
-           freeLoveHighScoreKey,
-        ]
 
-        let pairUIKeys = [pairFormAlwaysShowIconKey] + pairViewFormColorKeys
-
-        return Set(favoritesKeys + pairUIKeys)
-    }
-}
 
 #if DEBUG
 private struct DebugAppView: View {
