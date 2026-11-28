@@ -1,8 +1,11 @@
 import SwiftUI
 import ScheduleCore
+import WidgetKit
 
 public struct PinnedScheduleWidgetRectangularView: View {
     var config: PinnedScheduleWidgetConfiguration
+
+    @Environment(\.widgetRenderingMode) var renderingMode
 
     public init(config: PinnedScheduleWidgetConfiguration) {
         self.config = config
@@ -31,7 +34,7 @@ public struct PinnedScheduleWidgetRectangularView: View {
                         pair: pair,
                         distribution: .vertical,
                         isCompact: true,
-                        spellForm: true,
+                        spellForm: renderingMode != .fullColor,
                         showWeeks: false
                     )
                 }

@@ -3,6 +3,7 @@ import BsuirCore
 import BsuirApi
 import ScheduleCore
 import Sharing
+import WidgetKit
 
 public struct PairBackgroundModifier: ViewModifier {
     public let cornerRadius: Double
@@ -144,8 +145,10 @@ public struct PairView<Details: View>: View {
                     HStack(spacing: 8) {
                         pairForm
 
-                        VStack(alignment: .leading) {
-                            Text(interval).font(.system(.footnote, design: .monospaced))
+                        VStack(alignment: .leading, spacing: 2) {
+                            Text(interval)
+                                .font(.system(.footnote, design: .monospaced))
+                                .widgetAccentable()
                             title
                             subtitle
                         }
@@ -173,6 +176,7 @@ public struct PairView<Details: View>: View {
                         VStack(alignment: .leading) {
                             Text(interval)
                                 .font(.system(.footnote, design: .monospaced))
+                                .widgetAccentable()
                                 .alignmentGuide(.firstLabelCenter) { $0[VerticalAlignment.center] }
                             title
                         }
@@ -224,6 +228,7 @@ public struct PairView<Details: View>: View {
             progress: progress.value,
             formIndicatorWidth: isCompactProgress ? 4 : 8
         )
+        .widgetAccentable()
     }
 
     private var formColor: Color {
