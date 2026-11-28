@@ -94,13 +94,7 @@ public struct PairView<Details: View>: View {
     @Environment(\.sizeCategory) var sizeCategory
     @Environment(\.accessibilityDifferentiateWithoutColor) var differentiateWithoutColor
     @SharedReader(.alwaysShowFormIcon) private var alwaysShowFormIcon
-    @SharedReader(.pairFormColor(for: .lecture)) private var lectureColor
-    @SharedReader(.pairFormColor(for: .practice)) var practiceColor
-    @SharedReader(.pairFormColor(for: .lab)) var labColor
-    @SharedReader(.pairFormColor(for: .exam)) var examColor
-    @SharedReader(.pairFormColor(for: .consultation)) var consultationColor
-    @SharedReader(.pairFormColor(for: .test)) var testColor
-    @SharedReader(.pairFormColor(for: .unknown)) var unknownColor
+    @SharedReader private var pairFormColor: PairFormColor
 
     public init(
         from: String,
@@ -134,6 +128,7 @@ public struct PairView<Details: View>: View {
         self.isCompactProgress = isCompactProgress
         self.spellForm = spellForm
         self.details = details
+        self._pairFormColor = SharedReader(.pairFormColor(for: form))
     }
 
     public var body: some View {
@@ -231,17 +226,7 @@ public struct PairView<Details: View>: View {
         .widgetAccentable()
     }
 
-    private var formColor: Color {
-        switch form {
-        case .lecture: lectureColor.color
-        case .practice: practiceColor.color
-        case .lab: labColor.color
-        case .exam: examColor.color
-        case .consultation: consultationColor.color
-        case .test: testColor.color
-        case .unknown: unknownColor.color
-        }
-    }
+    private var formColor: Color { pairFormColor.color }
 
     private var title: some View {
         combineTexts(
