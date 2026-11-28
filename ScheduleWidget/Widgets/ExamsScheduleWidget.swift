@@ -27,11 +27,15 @@ struct OnlyExamsScheduleWidget: Widget {
         .description("widget.onlyExams.description")
     }
 
+    #if os(iOS)
     private let supportedFamilies: [WidgetFamily] = [
         .systemSmall,
         .systemMedium,
         .systemLarge,
     ]
+    #elseif os(watchOS)
+    private let supportedFamilies: [WidgetFamily] = []
+    #endif
 }
 
 struct ExamsScheduleWidget: Widget {
@@ -52,11 +56,15 @@ struct ExamsScheduleWidget: Widget {
         .description("widget.exams.description")
     }
 
+    #if os(iOS)
     private let supportedFamilies: [WidgetFamily] = [
         .systemSmall,
         .systemMedium,
         .systemLarge,
     ]
+    #elseif os(watchOS)
+    private let supportedFamilies: [WidgetFamily] = []
+    #endif
 }
 
 struct ExamsScheduleWidgetEntryView: View {
@@ -83,6 +91,7 @@ struct ExamsScheduleWidgetEntryView: View {
 
 // MARK: - Previews
 
+#if os(iOS)
 #Preview("Exams Schedule", as: .systemSmall) {
     ExamsScheduleWidget()
 } timeline: {
@@ -103,3 +112,4 @@ struct ExamsScheduleWidgetEntryView: View {
     mutating(entry) { $0.config = .failed(title: "151004", subgroup: 100, refresh: .now.addingTimeInterval(45), timeline: .examsSchedule) }
     mutating(entry) { $0.config = .noPinned() }
 }
+#endif

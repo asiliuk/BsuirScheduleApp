@@ -89,6 +89,7 @@
               "target-membership": [
                 "BsuirScheduleApp/resources",
                 "ScheduleWidgetExtension/resources",
+                "ScheduleWidgetExtensionWatch/resources",
               ],
             },
           ],
@@ -102,9 +103,25 @@
           "kind": "group",
           "path": "Widgets",
           "children": [
-            { "path": "ScheduleWidgetBundle.swift", "target-membership": [ "ScheduleWidgetExtension/compile-sources" ] },
-            { "path": "PinnedScheduleWidget.swift", "target-membership": [ "ScheduleWidgetExtension/compile-sources" ] },
-            { "path": "ExamsScheduleWidget.swift", "target-membership": [ "ScheduleWidgetExtension/compile-sources" ] },
+            {
+              "path": "ScheduleWidgetBundle.swift",
+              "target-membership": [
+                "ScheduleWidgetExtension/compile-sources",
+                "ScheduleWidgetExtensionWatch/compile-sources",
+              ],
+            }, {
+              "path": "PinnedScheduleWidget.swift",
+              "target-membership": [
+                "ScheduleWidgetExtension/compile-sources",
+                "ScheduleWidgetExtensionWatch/compile-sources",
+              ],
+            }, {
+              "path": "ExamsScheduleWidget.swift",
+              "target-membership": [
+                "ScheduleWidgetExtension/compile-sources",
+                "ScheduleWidgetExtensionWatch/compile-sources",
+              ],
+            },
           ],
         }, {
           "kind": "group",
@@ -114,27 +131,85 @@
               "kind": "group",
               "path": "Exams",
               "children": [
-                { "path": "ExamsScheduleEntry.swift", "target-membership": [ "ScheduleWidgetExtension/compile-sources" ] },
-                { "path": "ExamsScheduleEntry+MostRelevant.swift", "target-membership": [ "ScheduleWidgetExtension/compile-sources" ] },
-                { "path": "MostRelevantExamsScheduleResponse.swift", "target-membership": [ "ScheduleWidgetExtension/compile-sources" ] },
-                { "path": "ExamsScheduleProvider.swift", "target-membership": [ "ScheduleWidgetExtension/compile-sources" ] },
+                {
+                  "path": "ExamsScheduleEntry.swift",
+                  "target-membership": [
+                    "ScheduleWidgetExtension/compile-sources",
+                    "ScheduleWidgetExtensionWatch/compile-sources",
+                  ],
+                }, {
+                  "path": "ExamsScheduleEntry+MostRelevant.swift",
+                  "target-membership": [
+                    "ScheduleWidgetExtension/compile-sources",
+                    "ScheduleWidgetExtensionWatch/compile-sources",
+                  ],
+                }, {
+                  "path": "MostRelevantExamsScheduleResponse.swift",
+                  "target-membership": [
+                    "ScheduleWidgetExtension/compile-sources",
+                    "ScheduleWidgetExtensionWatch/compile-sources",
+                  ],
+                }, {
+                  "path": "ExamsScheduleProvider.swift",
+                  "target-membership": [
+                    "ScheduleWidgetExtension/compile-sources",
+                    "ScheduleWidgetExtensionWatch/compile-sources",
+                  ],
+                },
               ],
             }, {
               "kind": "group",
               "path": "Pinned",
               "children": [
-                { "path": "PinnedScheduleEntry.swift", "target-membership": [ "ScheduleWidgetExtension/compile-sources" ] },
-                { "path": "PinnedScheduleEntry+MostRelevant.swift", "target-membership": [ "ScheduleWidgetExtension/compile-sources" ] },
-                { "path": "PinnedScheduleEntry+WidgetPreview.swift", "target-membership": [ "ScheduleWidgetExtension/compile-sources" ] },
-                { "path": "MostRelevantPinnedScheduleResponse.swift", "target-membership": [ "ScheduleWidgetExtension/compile-sources" ] },
-                { "path": "PinnedScheduleProvider.swift", "target-membership": [ "ScheduleWidgetExtension/compile-sources" ] },
+                {
+                  "path": "PinnedScheduleEntry.swift",
+                  "target-membership": [
+                    "ScheduleWidgetExtension/compile-sources",
+                    "ScheduleWidgetExtensionWatch/compile-sources",
+                  ],
+                }, {
+                  "path": "PinnedScheduleEntry+MostRelevant.swift",
+                  "target-membership": [
+                    "ScheduleWidgetExtension/compile-sources",
+                    "ScheduleWidgetExtensionWatch/compile-sources",
+                  ],
+                }, {
+                  "path": "PinnedScheduleEntry+WidgetPreview.swift",
+                  "target-membership": [
+                    "ScheduleWidgetExtension/compile-sources",
+                    "ScheduleWidgetExtensionWatch/compile-sources",
+                  ],
+                }, {
+                  "path": "MostRelevantPinnedScheduleResponse.swift",
+                  "target-membership": [
+                    "ScheduleWidgetExtension/compile-sources",
+                    "ScheduleWidgetExtensionWatch/compile-sources",
+                  ],
+                }, {
+                  "path": "PinnedScheduleProvider.swift",
+                  "target-membership": [
+                    "ScheduleWidgetExtension/compile-sources",
+                    "ScheduleWidgetExtensionWatch/compile-sources",
+                  ],
+                },
               ],
             },
           ],
+        }, {
+          "path": "Assets.xcassets",
+          "target-membership": [
+            "ScheduleWidgetExtension/resources",
+            "ScheduleWidgetExtensionWatch/resources",
+          ],
         },
-        { "path": "Assets.xcassets", "target-membership": [ "ScheduleWidgetExtension/resources" ] },
         { "path": "Info.plist" },
-        { "path": "Localizable.xcstrings", "target-membership": [ "ScheduleWidgetExtension/resources" ] },
+        {
+          "path": "Localizable.xcstrings",
+          "target-membership": [
+            "ScheduleWidgetExtension/resources",
+            "ScheduleWidgetExtensionWatch/resources",
+          ],
+        },
       ],
     },
     { "path": "Modules" },
@@ -155,15 +230,28 @@
         { "path": "<PRODUCTS>/ScheduleWidgetExtension.appex", "id": "E6AA8D0F25162F1A00788A02", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "BsuirScheduleApp/copy/Embed Foundation Extensions", "header-preservation": "remove-on-copy" } ] },
         { "path": "<PRODUCTS>/AppStoreSnapshotsUITests.xctest", "id": "E6E188592A894EF200658AA8", "type": "wrapper.cfbundle", "index": false },
         { "path": "<PRODUCTS>/BsuirScheduleWatchApp.app", "id": "E6F38CC930AF960200B303BF", "type": "wrapper.application", "index": false, "target-membership": [ { "build-phase": "BsuirScheduleApp/copy/Embed Watch Content", "header-preservation": "remove-on-copy" } ] },
+        { "path": "<PRODUCTS>/ScheduleWidgetExtensionWatch.appex", "id": "E6CFA79430BB6ADC00102EB3", "type": "wrapper.app-extension", "index": false, "target-membership": [ { "build-phase": "BsuirScheduleWatchApp/copy/Embed Foundation Extensions", "header-preservation": "remove-on-copy" } ] },
       ],
     }, {
       "kind": "group",
       "name": "Frameworks",
       "children": [
-        { "path": "<SDK>/System/Library/Frameworks/WidgetKit.framework", "target-membership": [ "ScheduleWidgetExtension/frameworks" ] },
-        { "path": "<SDK>/System/Library/Frameworks/SwiftUI.framework", "target-membership": [ "ScheduleWidgetExtension/frameworks" ] },
+        {
+          "path": "<SDK>/System/Library/Frameworks/WidgetKit.framework",
+          "target-membership": [
+            "ScheduleWidgetExtension/frameworks",
+            "ScheduleWidgetExtensionWatch/frameworks",
+          ],
+        }, {
+          "path": "<SDK>/System/Library/Frameworks/SwiftUI.framework",
+          "target-membership": [
+            "ScheduleWidgetExtension/frameworks",
+            "ScheduleWidgetExtensionWatch/frameworks",
+          ],
+        },
       ],
     },
+    { "path": "/Users/antonsiliuk/Developer/BsuirScheduleApp/ScheduleWidgetExtension copy-Info.plist" },
   ],
   "targets": [
     {
@@ -298,10 +386,18 @@
       "id": "E6F38CC830AF960200B303BF",
       "product": "Products/BsuirScheduleWatchApp.app",
       "product-type": "application",
+      "dependencies": [
+        "ScheduleWidgetExtensionWatch",
+      ],
       "build-phases": [
         "compile-sources",
         "frameworks",
         "resources",
+        {
+          "kind": "copy",
+          "name": "Embed Foundation Extensions",
+          "bundle-base-path": "plugins-directory",
+        },
       ],
       "package-product-members": [
         {
@@ -359,6 +455,54 @@
         "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
         "TARGETED_DEVICE_FAMILY": "4",
         "WATCHOS_DEPLOYMENT_TARGET": "26.0",
+      },
+    }, {
+      "name": "ScheduleWidgetExtensionWatch",
+      "id": "E6CFA77230BB6ADC00102EB3",
+      "product": "Products/ScheduleWidgetExtensionWatch.appex",
+      "product-type": "app-extension",
+      "build-phases": [
+        "compile-sources",
+        "frameworks",
+        "resources",
+      ],
+      "package-product-members": [
+        {
+          "product-name": "BsuirApi",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "BsuirUI",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "Deeplinking",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "Favorites",
+          "build-phase": { "build-phase": "frameworks" },
+        }, {
+          "product-name": "ScheduleCore",
+          "build-phase": { "build-phase": "frameworks" },
+        },
+      ],
+      "build-settings": {
+        "ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME": "AccentColor",
+        "ASSETCATALOG_COMPILER_WIDGET_BACKGROUND_COLOR_NAME": "WidgetBackground",
+        "CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER": "YES",
+        "CODE_SIGN_ENTITLEMENTS": "ScheduleWidgetExtension.entitlements",
+        "CODE_SIGN_IDENTITY": "Apple Development",
+        "CODE_SIGN_STYLE": "Automatic",
+        "INFOPLIST_FILE": "ScheduleWidgetExtension copy-Info.plist",
+        "LD_RUNPATH_SEARCH_PATHS": [
+          "$(inherited)",
+          "@executable_path/Frameworks",
+          "@executable_path/../../Frameworks",
+        ],
+        "PRODUCT_BUNDLE_IDENTIFIER": "com.saute.Bsuir-Schedule.watchkitapp.ScheduleWidget",
+        "PRODUCT_NAME": "$(TARGET_NAME)",
+        "PROVISIONING_PROFILE_SPECIFIER": "",
+        "SDKROOT": "watchos",
+        "SKIP_INSTALL": "YES",
+        "TARGETED_DEVICE_FAMILY": "4",
       },
     },
   ],

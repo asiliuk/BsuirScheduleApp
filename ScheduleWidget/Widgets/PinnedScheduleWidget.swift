@@ -26,6 +26,7 @@ struct PinnedScheduleWidget: Widget {
         .description("widget.pinned.description")
     }
 
+    #if os(iOS)
     private let supportedFamilies: [WidgetFamily] = [
         .systemSmall,
         .systemMedium,
@@ -34,6 +35,13 @@ struct PinnedScheduleWidget: Widget {
         .accessoryRectangular,
         .accessoryInline,
     ]
+    #elseif os(watchOS)
+    private let supportedFamilies: [WidgetFamily] = [
+        .accessoryCircular,
+        .accessoryRectangular,
+        .accessoryInline,
+    ]
+    #endif
 }
 
 struct PinnedScheduleWidgetEntryView: View {
@@ -57,7 +65,7 @@ struct PinnedScheduleWidgetEntryView: View {
                 PinnedScheduleWidgetRectangularView(config: entry.config)
             case .accessoryInline:
                 PinnedScheduleWidgetInlineView(config: entry.config)
-            case .systemExtraLargePortrait:
+            case .systemExtraLargePortrait, .accessoryCorner:
                 EmptyView()
             @unknown default:
                 EmptyView()
@@ -69,6 +77,7 @@ struct PinnedScheduleWidgetEntryView: View {
 
 // MARK: - Previews
 
+#if os(iOS)
 #Preview("Pinned Schedule", as: .systemSmall) {
     PinnedScheduleWidget()
 } timeline: {
@@ -79,3 +88,4 @@ struct PinnedScheduleWidgetEntryView: View {
     mutating(entry) { $0.config.content = .pairs() }
     mutating(entry) { $0.config = .noPinned() }
 }
+#endif
