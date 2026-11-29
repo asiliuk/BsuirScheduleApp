@@ -40,7 +40,8 @@ private struct PairDetailsLecturersSectionView: View {
                 ForEach(store.pair.lecturers, id: \.id) { employee in
                     LecturerCell(
                         photo: employee.actualPhotoLink,
-                        name: employee.fio
+                        name: employee.fio,
+                        initials: employee.initials
                     ) {
                         store.send(.lectorTapped(employee))
                     } onPhotoTap: {
@@ -121,6 +122,7 @@ private struct PairDetailsSectionView: View {
 private struct LecturerCell: View {
     let photo: URL?
     let name: String
+    let initials: String
     var onTap: () -> Void = unimplemented("LecturerCell.onTap")
     var onPhotoTap: () -> Void = unimplemented("LecturerCell.onPhotoTap")
 
@@ -128,14 +130,14 @@ private struct LecturerCell: View {
         Button(action: onTap) {
             HStack {
                 if let photo {
-                    Button(action: onPhotoTap) { Avatar(url: photo, baseSize: 60) }
+                    Button(action: onPhotoTap) { Avatar(url: photo, initials: initials, baseSize: 60) }
                         .overlay(alignment: .bottomTrailing) {
                             Image(systemName: "magnifyingglass.circle.fill")
                                 .font(.title3)
                                 .foregroundStyle(Color.primary, Color(uiColor: .secondarySystemGroupedBackground))
                         }
                 } else {
-                    Avatar(url: photo, baseSize: 60)
+                    Avatar(url: nil, initials: initials, baseSize: 60)
                 }
 
                 Text(name)

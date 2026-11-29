@@ -4,9 +4,11 @@ import Kingfisher
 public struct Avatar: View {
     @ScaledMetric private var size: CGFloat
     public let url: URL?
+    public let initials: String?
 
-    public init(url: URL?, baseSize: CGFloat = 50) {
+    public init(url: URL?, initials: String?, baseSize: CGFloat = 50) {
         self.url = url
+        self.initials = initials
         _size = ScaledMetric(wrappedValue: baseSize, relativeTo: .body)
     }
 
@@ -14,7 +16,7 @@ public struct Avatar: View {
         KFImage(url)
             .loadDiskFileSynchronously()
             .cacheOriginalImage()
-            .placeholder { UserPlaceholder() }
+            .placeholder { UserPlaceholder(initials: initials) }
             .resizable()
             .aspectRatio(contentMode: .fill)
             .frame(width: size, height: size)
@@ -26,9 +28,11 @@ public struct Avatar: View {
 }
 
 private struct UserPlaceholder: View {
+    let initials: String?
 
     var body: some View {
-        Image(systemName: "photo")
+        (initials.map(Text.init(verbatim:)) ?? Text(Image(systemName: "photo")))
+            .font(.headline)
             .foregroundStyle(.secondary)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             .background(.fill.secondary, in: .circle)
@@ -47,6 +51,6 @@ private struct UserPlaceholder: View {
         note: "Don't forget your pants",
         form: .unknown,
         progress: .init(constant: 0),
-        details: Avatar(url: URL(string: "https://google.com"))
+        details: Avatar(url: URL(string: "https://google.com"), initials: nil)
     )
 }

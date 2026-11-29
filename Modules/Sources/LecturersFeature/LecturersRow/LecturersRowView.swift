@@ -11,6 +11,7 @@ struct LecturersRowView: View {
         NavigationLink(value: store.lector) {
             LecturerCellView(
                 fullName: store.fullName,
+                initials: store.initials,
                 imageUrl: store.imageUrl,
                 subtitle: store.subtitle,
                 subtitle2: store.subtitle2

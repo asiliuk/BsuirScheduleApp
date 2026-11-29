@@ -108,6 +108,10 @@ extension Employee {
         "\(lastName) \(firstName.prefix(1))\(middleName?.prefix(1) ?? "")"
     }
 
+    public var initials: String {
+        nameComponents.formatted(.name(style: .abbreviated))
+    }
+
     // TODO: Use this to format titles inplace?
     public var nameComponents: PersonNameComponents {
         PersonNameComponents(givenName: firstName, middleName: middleName, familyName: lastName)

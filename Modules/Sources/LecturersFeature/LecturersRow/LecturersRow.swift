@@ -12,6 +12,7 @@ public struct LecturersRow {
         public let lector: Employee
 
         var fullName: String { lector.fio }
+        var initials: String { lector.initials }
         var imageUrl: URL? { lector.actualPhotoLink }
 
         var subtitle: String? {

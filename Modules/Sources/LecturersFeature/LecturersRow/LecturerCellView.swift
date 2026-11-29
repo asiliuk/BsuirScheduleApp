@@ -3,6 +3,7 @@ import BsuirUI
 
 struct LecturerCellView: View {
     let fullName: String
+    let initials: String
     let imageUrl: URL?
     let subtitle: String?
     let subtitle2: String?
@@ -11,12 +12,12 @@ struct LecturerCellView: View {
     var body: some View {
         if sizeCategory.isAccessibilityCategory {
             VStack(alignment: .leading) {
-                Avatar(url: imageUrl)
+                Avatar(url: imageUrl, initials: initials)
                 details
             }
         } else {
             HStack {
-                Avatar(url: imageUrl)
+                Avatar(url: imageUrl, initials: initials)
                 details
             }
         }

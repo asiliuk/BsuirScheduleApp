@@ -57,6 +57,7 @@ private struct LecturerRow: View {
             HStack {
                 Avatar(
                     url: lecturer.actualPhotoLink,
+                    initials: lecturer.initials,
                     baseSize: 32
                 )
                 Text(verbatim: lecturer.compactFio)
