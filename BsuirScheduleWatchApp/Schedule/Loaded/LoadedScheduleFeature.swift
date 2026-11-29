@@ -10,9 +10,11 @@ struct LoadedScheduleFeature {
             guard let subgroup = viewOptions.subgroup?.selected else { return source.title}
             return "\(source.title)/\(subgroup)"
         }
+
         let source: ScheduleSource
         let response: ScheduleRequestResponse
         var viewOptions: ScheduleViewOptionsFeature.State
+        var mark: ScheduleMarkFeature.State?
 
         var continuous: ContinuousScheduleFeature.State
         var day: DayScheduleFeature.State
@@ -20,7 +22,7 @@ struct LoadedScheduleFeature {
 
         @Shared var sharedNow: Date
 
-        init(source: ScheduleSource, response: ScheduleRequestResponse) {
+        init(source: ScheduleSource, response: ScheduleRequestResponse, showMark: Bool) {
             self.source = source
             self.response = response
 
@@ -57,6 +59,9 @@ struct LoadedScheduleFeature {
                 maxSubgroup: response.maxSubgroup
             )
 
+            if showMark {
+                mark = ScheduleMarkFeature.State(source: source)
+            }
         }
     }
 
@@ -66,6 +71,7 @@ struct LoadedScheduleFeature {
         case day(DayScheduleFeature.Action)
         case exams(ExamsScheduleFeature.Action)
         case viewOptions(ScheduleViewOptionsFeature.Action)
+        case mark(ScheduleMarkFeature.Action)
     }
 
     @Dependency(\.date.now) var now
@@ -82,9 +88,19 @@ struct LoadedScheduleFeature {
                     state.viewOptions.displayType = .compact
                     return .none
                 }
-            case .continuous, .day, .exams, .viewOptions:
+            case .mark(.delegate(let action)):
+                switch action {
+                case .showPremiumClub:
+                    // TODO: Handle premium club navigation
+                    print("=== Navigate to Premium Club ===")
+                    return .none
+                }
+            case .continuous, .day, .exams, .viewOptions, .mark:
                 return .none
             }
+        }
+        .ifLet(\.mark, action: \.mark) {
+            ScheduleMarkFeature()
         }
 
         Scope(\.viewOptions, action: \.viewOptions) {

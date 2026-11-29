@@ -25,7 +25,7 @@ struct GroupsFeature {
             case .groups(.loaded(.delegate(let action))):
                 switch action {
                 case .showGroupSchedule(let name):
-                    state.path.append(ScheduleFeature.State(source: .group(name: name)))
+                    state.path.append(ScheduleFeature.State(source: .group(name: name), showMark: true))
                     return .none
                 }
             case .path, .groups:

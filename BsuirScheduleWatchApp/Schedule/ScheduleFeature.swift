@@ -9,6 +9,7 @@ struct ScheduleFeature {
     @ObservableState
     struct State {
         var source: ScheduleSource
+        var showMark: Bool
         var schedule: LoadingState<LoadedScheduleFeature.State> = .initial
     }
 
@@ -25,7 +26,8 @@ struct ScheduleFeature {
         .load(state: \.schedule, action: \.schedule) { state, refresh in
             try await LoadedScheduleFeature.State(
                 source: state.source,
-                response: apiClient.schedule(source: state.source, refresh: refresh)
+                response: apiClient.schedule(source: state.source, refresh: refresh),
+                showMark: state.showMark
             )
         } loaded: {
             LoadedScheduleFeature()

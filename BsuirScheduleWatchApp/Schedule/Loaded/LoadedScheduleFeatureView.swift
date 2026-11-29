@@ -25,13 +25,18 @@ struct LoadedScheduleFeatureView: View {
                     store: store.scope(\.exams, action: \.exams)
                 )
             }
-
         }
         .environment(\.pairFilteringMode, store.viewOptions.subgroup.pairFilteringMode)
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button(.screenScheduleViewTitle, systemImage: "line.3.horizontal.decrease") {
                     showOptions = true
+                }
+            }
+
+            if let markStore = store.scope(\.mark, action: \.mark) {
+                ToolbarItem {
+                    ScheduleMarkFeatureView(store: markStore)
                 }
             }
         }

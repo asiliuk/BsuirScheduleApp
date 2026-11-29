@@ -25,7 +25,7 @@ struct LecturersFeature {
             case .lecturers(.loaded(.delegate(let action))):
                 switch action {
                 case .showLecturerSchedule(let lecturer):
-                    state.path.append(ScheduleFeature.State(source: .lector(lecturer)))
+                    state.path.append(ScheduleFeature.State(source: .lector(lecturer), showMark: true))
                     return .none
                 }
             case .path, .lecturers:

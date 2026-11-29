@@ -13,7 +13,7 @@ struct PinnedFeature {
 
         init() {
             @Dependency(\.pinnedScheduleService.currentSchedule) var pinnedSchedule
-            schedule = pinnedSchedule().map { ScheduleFeature.State(source: $0) }
+            schedule = pinnedSchedule().map { ScheduleFeature.State(source: $0, showMark: false) }
         }
     }
 
@@ -35,7 +35,7 @@ struct PinnedFeature {
                     }
                 }
             case .setPinnedSchedule(let source):
-                state.schedule = source.map { ScheduleFeature.State(source: $0) }
+                state.schedule = source.map { ScheduleFeature.State(source: $0, showMark: false) }
                 return .none
             case .schedule:
                 return .none
