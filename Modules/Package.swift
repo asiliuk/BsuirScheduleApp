@@ -93,7 +93,7 @@ let package = Package(
         ),
         .target(
             name: "ScheduleFeature",
-            dependencies: ["LoadableFeature", "Favorites", "PremiumClubFeature", "ScheduleCore", "BsuirUI", "AppIcons", .tca, .pow],
+            dependencies: ["LoadableFeature", "Favorites", "ScheduleCore", "BsuirUI", "AppIcons", .tca, .pow],
             swiftSettings: .bsuirDefaults,
         ),
         .target(
@@ -179,7 +179,7 @@ private extension Target.Dependency {
     static let confetti: Self = .product(name: "ConfettiSwiftUI", package: "ConfettiSwiftUI")
     static let frameUp: Self = .product(name: "FrameUp", package: "FrameUp")
     static let whatsNewKit: Self = .product(name: "WhatsNewKit", package: "WhatsNewKit")
-    static let pow: Self = .product(name: "Pow", package: "Pow")
+    static let pow: Self = .product(name: "Pow", package: "Pow", condition: .when(platforms: [.iOS]))
 }
 
 private extension [PackageDescription.SwiftSetting] {
