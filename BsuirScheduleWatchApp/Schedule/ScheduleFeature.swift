@@ -1,8 +1,10 @@
 import Foundation
+import CryptoKit
 import ComposableArchitecture
 import ScheduleCore
 import LoadableFeature
 import BsuirApi
+import BsuirCore
 
 @Reducer
 struct ScheduleFeature {
@@ -18,10 +20,19 @@ struct ScheduleFeature {
     }
 
     @Dependency(\.apiClient) var apiClient
+    @Dependency(\.pinnedScheduleHashService) var pinnedScheduleHashService
 
     var body: some Reducer<State, Action> {
-        Reduce { _, _ in
-            .none
+        Reduce { state, action in
+            switch action {
+            case .schedule(.fetchFinished):
+                return updateScheduleLastKnownHash(
+                    source: state.source,
+                    response: state.schedule.loaded?.response
+                )
+            case .schedule:
+                return .none
+            }
         }
         .load(state: \.schedule, action: \.schedule) { state, refresh in
             try await LoadedScheduleFeature.State(
@@ -31,6 +42,25 @@ struct ScheduleFeature {
             )
         } loaded: {
             LoadedScheduleFeature()
+        }
+    }
+}
+
+private extension ScheduleFeature {
+    private func updateScheduleLastKnownHash(
+        source: ScheduleSource,
+        response: ScheduleRequestResponse?
+    ) -> Effect<Action> {
+        return .run { [pinnedScheduleHashService] _ in
+            let hashStorage = pinnedScheduleHashService.lastKnownHash(source)
+            guard let response else { return hashStorage.value = nil }
+
+            let encoder = JSONEncoder()
+            encoder.outputFormatting = .sortedKeys
+
+            let responseData = try encoder.encode(response)
+            let responseHash = SHA256.hash(data: responseData).description
+            hashStorage.value = responseHash
         }
     }
 }
