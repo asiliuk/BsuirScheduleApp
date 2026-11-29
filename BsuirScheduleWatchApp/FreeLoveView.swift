@@ -19,7 +19,7 @@ struct FreeLoveView: View {
             Button("+") { store.send(.incrementButtonTapped) }
         }
         .padding()
-        .navigationTitle("Free love")
+        .navigationTitle(Text(verbatim: "Free love"))
     }
 }
 

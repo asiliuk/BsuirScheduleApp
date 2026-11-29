@@ -1,9 +1,6 @@
 {
   "sourceLanguage" : "ru",
   "strings" : {
-    "-" : {
-      "shouldTranslate" : false
-    },
     "+" : {
       "shouldTranslate" : false
     },
@@ -334,7 +331,7 @@
     },
     "view.pairView.announcement.title" : {
       "comment" : "MARK: - PairView",
-      "extractionState" : "pasted",
+      "extractionState" : "manual",
       "localizations" : {
         "be" : {
           "stringUnit" : {
