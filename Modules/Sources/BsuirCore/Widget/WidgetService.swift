@@ -9,12 +9,11 @@ public enum WidgetTimeline: String, Sendable {
 }
 
 public struct WidgetService {
-    public let reload: (WidgetTimeline) -> Void
     public let reloadAll: () -> Void
 }
 
 extension WidgetService {
-    public static let noop = WidgetService(reload: { _ in }, reloadAll: {})
+    public static let noop = WidgetService(reloadAll: {})
 }
 
 // MARK: - Dependency
@@ -30,7 +29,6 @@ private enum WidgetServiceKey: DependencyKey {
     static let liveValue: WidgetService = {
         let widgetCenter = WidgetCenter.shared
         return WidgetService(
-            reload: { widgetCenter.reloadTimelines(ofKind: $0.rawValue) },
             reloadAll: { widgetCenter.reloadAllTimelines() }
         )
     }()
