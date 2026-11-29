@@ -6,6 +6,7 @@ public struct PinnedScheduleWidgetRectangularView: View {
     var config: PinnedScheduleWidgetConfiguration
 
     @Environment(\.widgetRenderingMode) var renderingMode
+    @Environment(\.showsWidgetContainerBackground) var showsBackground
 
     public init(config: PinnedScheduleWidgetConfiguration) {
         self.config = config
@@ -40,6 +41,7 @@ public struct PinnedScheduleWidgetRectangularView: View {
                 }
             }
         }
-        .containerBackground(.clear, for: .widget)
+        .containerBackground(.white, for: .widget)
+        .environment(\.colorScheme, showsBackground ? .light : .dark)
     }
 }

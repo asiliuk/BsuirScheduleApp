@@ -146,6 +146,7 @@ public struct PairView<Details: View>: View {
                                 .widgetAccentable()
                             title
                             subtitle
+                                .foregroundStyle(distribution == .vertical ? .secondary : .primary)
                         }
 
                         Spacer(minLength: 0).layoutPriority(-1)
