@@ -2,33 +2,32 @@ import Foundation
 import Combine
 import Dependencies
 import DependenciesMacros
-import Favorites
 import ScheduleCore
 import BsuirCore
 
 @DependencyClient
-struct ScheduleMarkingService {
+public struct ScheduleMarkingService {
     // Favorite
-    var isCurrentlyFavorite: (ScheduleSource) -> Bool = { _ in false }
-    var isFavorite: (ScheduleSource) -> AnyPublisher<Bool, Never> = { _ in Just(false).eraseToAnyPublisher() }
-    var favorite: (ScheduleSource) async -> Void
-    var unfavorite: (ScheduleSource) async -> Void
+    public var isCurrentlyFavorite: (ScheduleSource) -> Bool = { _ in false }
+    public var isFavorite: (ScheduleSource) -> AnyPublisher<Bool, Never> = { _ in Just(false).eraseToAnyPublisher() }
+    public var favorite: (ScheduleSource) async -> Void
+    public var unfavorite: (ScheduleSource) async -> Void
 
     // Pinned
-    var isCurrentlyPinned: (ScheduleSource) -> Bool = { _ in false }
-    var isPinned: (ScheduleSource) -> AnyPublisher<Bool, Never> = { _ in Just(false).eraseToAnyPublisher() }
-    var pin: (ScheduleSource) async -> Void
-    var unpin: (ScheduleSource) async -> Void
+    public var isCurrentlyPinned: (ScheduleSource) -> Bool = { _ in false }
+    public var isPinned: (ScheduleSource) -> AnyPublisher<Bool, Never> = { _ in Just(false).eraseToAnyPublisher() }
+    public var pin: (ScheduleSource) async -> Void
+    public var unpin: (ScheduleSource) async -> Void
 }
 
 // MARK: - Dependency
 
 extension ScheduleMarkingService: DependencyKey {
-    static let liveValue: ScheduleMarkingService = .live
+    public static let liveValue: ScheduleMarkingService = .live
 }
 
 extension DependencyValues {
-    var scheduleMarkingService: ScheduleMarkingService {
+    public var scheduleMarkingService: ScheduleMarkingService {
         get { self[ScheduleMarkingService.self] }
         set { self[ScheduleMarkingService.self] = newValue }
     }

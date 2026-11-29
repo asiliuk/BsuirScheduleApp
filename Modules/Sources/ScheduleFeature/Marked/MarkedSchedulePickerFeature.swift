@@ -3,6 +3,7 @@ import ComposableArchitecture
 import ScheduleCore
 import BsuirCore
 import BsuirUI
+import Favorites
 
 @Reducer
 public struct MarkedSchedulePickerFeature {
