@@ -39,11 +39,19 @@ extension PinnedScheduleService {
         cloudSyncService: CloudSyncService
     ) -> Self {
         let pinnedScheduleStorage = storage
-            .persistedDictionary(forKey: "pinned-schedule")
+            .persistedDictionary(forKey: StorageKeys.pinnedScheduleKey)
             .sync(with: cloudSyncService, forKey: "cloud-pinned-schedule", shouldSyncInitialLocalValue: true)
             .codable(CloudSyncableScheduleSource.self)
             .unwrap(withDefault: .nothing)
             .withPublisher()
+
+        let widgetReloadCancellable = storage.bsuirPublisher(forKeyPath: StorageKeys.pinnedScheduleKey, options: [.initial, .new])
+            .map { $0 as? NSDictionary }
+            .removeDuplicates()
+            .sink { _ in
+                // Make sure widget UI is also updated on pinned changed
+                widgetService.reloadAll()
+            }
 
         return Self(
             currentSchedule: {
@@ -51,8 +59,7 @@ extension PinnedScheduleService {
             },
             setCurrentSchedule: { newValue in
                 pinnedScheduleStorage.persisted.value = CloudSyncableScheduleSource(source: newValue)
-                // Make sure widget UI is also updated
-                widgetService.reloadAll()
+                _ = widgetReloadCancellable
             },
             schedule: {
                 pinnedScheduleStorage.publisher.map(\.[case: \.source]).eraseToAnyPublisher()
@@ -114,4 +121,10 @@ public enum CloudSyncableScheduleSource: Equatable, Codable {
             try container.encode(placeholder)
         }
     }
+}
+
+// MARK: - StorageKeys
+
+extension StorageKeys {
+    public static let pinnedScheduleKey = "pinned-schedule"
 }
