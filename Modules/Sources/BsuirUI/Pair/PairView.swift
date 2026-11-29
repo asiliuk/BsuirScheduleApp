@@ -165,7 +165,7 @@ public struct PairView<Details: View>: View {
                 VStack(alignment: .leading) {
                     HStack(alignment: .firstLabelCenter, spacing: 8) {
                         Circle()
-                            .frame(width: isCompactProgress ? 4 : 8)
+                            .frame(width: isCompactProgress ? 5 : 8)
                             .alignmentGuide(.firstLabelCenter) { $0[VerticalAlignment.center] }
                             .foregroundStyle(formColor)
 
@@ -222,7 +222,7 @@ public struct PairView<Details: View>: View {
         PairFormIndicator(
             color: formColor,
             progress: progress.value,
-            formIndicatorWidth: isCompactProgress ? 4 : 8
+            formIndicatorWidth: isCompactProgress ? 5 : 8
         )
         .widgetAccentable()
     }
