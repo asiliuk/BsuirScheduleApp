@@ -1,6 +1,7 @@
 import Foundation
 import ComposableArchitecture
 import ScheduleCore
+import BsuirUI
 
 @Reducer
 public struct MarkedScheduleActionsFeature {

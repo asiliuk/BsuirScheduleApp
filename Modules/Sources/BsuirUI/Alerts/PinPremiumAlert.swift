@@ -6,17 +6,17 @@ public enum PinPremiumAlertAction {
 }
 
 extension AlertState where Action == PinPremiumAlertAction {
-    static let premiumLocked = AlertState {
-        TextState("alert.premiumClub.pinnedSchedule.title")
+    public static let premiumLocked = AlertState {
+        TextState(.alertPremiumClubPinnedScheduleTitle)
     } actions: {
         ButtonState(action: .send(.learnAboutPremiumClubButtonTapped)) {
-            TextState("alert.premiumClub.pinnedSchedule.button")
+            TextState(.alertPremiumClubPinnedScheduleButton)
         }
         
         ButtonState(role: .cancel) {
-            TextState("alert.premiumClub.pinnedSchedule.cancel")
+            TextState(.alertPremiumClubPinnedScheduleCancel)
         }
     } message: {
-        TextState("alert.premiumClub.pinnedSchedule.message")
+        TextState(.alertPremiumClubPinnedScheduleMessage)
     }
 }
