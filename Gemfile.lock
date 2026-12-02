@@ -6,7 +6,7 @@ GEM
       nkf
       rexml
     abbrev (0.1.2)
-    addressable (2.9.2)
+    addressable (2.10.0)
       public_suffix (>= 2.0.2, < 8.0)
     artifactory (3.0.17)
     atomos (0.1.3)
@@ -198,8 +198,9 @@ GEM
     prettyprint (0.2.1)
     prism (2.1.0)
     prism (2.1.0-arm64-darwin)
+    prism (2.1.0-x86_64-linux-gnu)
     pstore (0.3.0)
-    public_suffix (6.0.2)
+    public_suffix (7.1.0)
     rake (13.3.0)
     rbs (4.2.0)
       logger
@@ -258,6 +259,7 @@ GEM
 PLATFORMS
   arm64-darwin-21
   arm64-darwin-27
+  x86_64-linux
 
 DEPENDENCIES
   fastlane
