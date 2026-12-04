@@ -67,9 +67,12 @@
          <EnvironmentVariable
             key = "FORCE_PREMIUM"
             value = "1"
-            isEnabled = "YES">
+            isEnabled = "NO">
          </EnvironmentVariable>
       </EnvironmentVariables>
+      <StoreKitConfigurationFileReference
+         identifier = "../../BsuirScheduleApp/Resources/PremiumClubProducts.storekit">
+      </StoreKitConfigurationFileReference>
    </LaunchAction>
    <ProfileAction
       buildConfiguration = "Release"

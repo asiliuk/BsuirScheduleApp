@@ -8,6 +8,7 @@ import ComposableArchitecture
 @main
 struct App: SwiftUI.App {
     @UIApplicationDelegateAdaptor(AppDelegate.self) private var appDelegate
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
@@ -16,6 +17,10 @@ struct App: SwiftUI.App {
             #else
             AppView(store: appDelegate.store)
             #endif
+        }
+        .onChange(of: scenePhase) { _, newPhase in
+            guard newPhase == .active else { return }
+            appDelegate.store.send(.appBecameActive)
         }
     }
 }

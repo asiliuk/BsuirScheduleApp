@@ -41,6 +41,7 @@ public struct AppFeature {
         case destination(PresentationAction<Destination.Action>)
 
         case task
+        case appBecameActive
         case closePremiumClubButtonTapped
 
         case handleDeeplink(URL)
@@ -71,6 +72,9 @@ public struct AppFeature {
                         await send(.setPinnedSchedule(pinnedSchedule))
                     }
                 }
+
+            case .appBecameActive:
+                return .run { _ in await productsService.refresh() }
 
             case .closePremiumClubButtonTapped:
                 state.destination = nil

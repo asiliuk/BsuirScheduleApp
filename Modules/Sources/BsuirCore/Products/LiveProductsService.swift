@@ -9,11 +9,21 @@ final class LiveProductsService {
         case noSubscriptionLoaded
     }
 
-    private var purchasedProductIds: Set<String> = []
-    private var loadTask: Task<Void, Never>?
+    /// Holds all mutable product state so it's safe to touch from any task.
+    private actor Cache {
+        var tips: [Product] = []
+        var subscriptions: [Product] = []
+
+        var isLoaded: Bool { !tips.isEmpty && !subscriptions.isEmpty }
+
+        func set(tips: [Product], subscriptions: [Product]) {
+            self.tips = tips
+            self.subscriptions = subscriptions
+        }
+    }
+
+    private let cache = Cache()
     private var updatesTask: Task<Void, Never>?
-    private var _tips: [Product] = []
-    private var _subscriptions: [Product] = []
     @Shared(.isPremiumUser) private var isPremiumUser
     private let widgetService: WidgetService
 
@@ -23,27 +33,26 @@ final class LiveProductsService {
 
     deinit {
         updatesTask?.cancel()
-        loadTask?.cancel()
     }
 
     private func loadInitialData() {
-        Task(priority: .userInitiated) {
-            await loadProductsIfNeeded()
-            await updatePurchasedProductsWithCurrentEntitlements()
+        Task(priority: .userInitiated) { [weak self] in
+            await self?.loadProductsIfNeeded()
+            await self?.refreshEntitlements()
         }
     }
 
     private func loadProductsIfNeeded() async {
-        guard _tips.isEmpty || _subscriptions.isEmpty else {
-            return
-        }
+        guard await !cache.isLoaded else { return }
 
         let tipsIds = TipID.allCases.map(\.rawValue)
         let subscriptionIds = SubscriptionID.allCases.map(\.rawValue)
         do {
             let products = try await Product.products(for: tipsIds + subscriptionIds)
-            _tips = tipsIds.compactMap { id in products.first(where: { $0.id == id }) }
-            _subscriptions = subscriptionIds.compactMap { id in products.first(where: { $0.id == id }) }
+            await cache.set(
+                tips: tipsIds.compactMap { id in products.first(where: { $0.id == id }) },
+                subscriptions: subscriptionIds.compactMap { id in products.first(where: { $0.id == id }) }
+            )
         } catch {
             Logger.products.error("Failed to fetch products: \(error.localizedDescription)")
         }
@@ -54,47 +63,63 @@ final class LiveProductsService {
         updatesTask = Task(priority: .background) { [weak self] in
             for await result in Transaction.updates {
                 guard case let .verified(transaction) = result else { continue }
-                Logger.products.info("Received transaction update")
+                Logger.products.info("Received transaction update: \(transaction.productID)")
                 await transaction.finish()
-                self?.updatePurchasedProducts(for: transaction)
+                await self?.refreshEntitlements()
             }
         }
     }
 
-    private func updatePurchasedProductsWithCurrentEntitlements() async {
-        Logger.products.info("Start restoring currentEntitlements")
-        defer { Logger.products.info("Finished restoring currentEntitlements") }
+    /// Rebuilds premium state from scratch using the current entitlements.
+    /// Safe to call at any time (launch, purchase, transaction update, app becoming active).
+    private func refreshEntitlements() async {
+        Logger.products.info("Start refreshing entitlements")
+        await logAppEnvironment()
+        defer { Logger.products.info("Finished refreshing entitlements") }
 
+        var activeIds: Set<String> = []
         for await result in Transaction.currentEntitlements {
-            guard case let .verified(transaction) = result else { continue }
-            updatePurchasedProducts(for: transaction)
+            guard case let .verified(transaction) = result else {
+                Logger.products.error("Unverified entitlement")
+                continue
+            }
+            Logger.products.info(
+                "Entitlement: \(transaction.productID), expires: \(String(describing: transaction.expirationDate)), revoked: \(String(describing: transaction.revocationDate))"
+            )
+
+            let isActive = transaction.revocationDate == nil
+                && (transaction.expirationDate ?? .distantFuture) > Date()
+            if isActive { activeIds.insert(transaction.productID) }
         }
-        updatePremiumStateIfNeeded()
+
+        updatePremiumState(isPremium: activeIds.contains(SubscriptionID.yearly.rawValue))
     }
 
-    private func updatePurchasedProducts(for transaction: Transaction) {
-        if transaction.revocationDate == nil {
-            Logger.products.info("Adding product to purchased: \(transaction.productID)")
-            purchasedProductIds.insert(transaction.productID)
-        } else {
-            Logger.products.info("Removing product from purchased: \(transaction.productID)")
-            purchasedProductIds.remove(transaction.productID)
+    private func logAppEnvironment() async {
+        do {
+            let result = try await AppTransaction.shared
+            switch result {
+            case let .verified(appTransaction):
+                Logger.products.info("App environment: \(appTransaction.environment.rawValue), bundle: \(appTransaction.bundleID)")
+            case let .unverified(appTransaction, error):
+                Logger.products.error("Unverified app transaction: \(appTransaction.environment.rawValue), \(error.localizedDescription)")
+            }
+        } catch {
+            Logger.products.error("Failed to get app transaction: \(error.localizedDescription)")
         }
-        updatePremiumStateIfNeeded()
     }
 
-    private func updatePremiumStateIfNeeded() {
+    private func updatePremiumState(isPremium: Bool) {
         #if DEBUG
         if ProcessInfo.processInfo.environment["FORCE_PREMIUM"] == "1" {
             $isPremiumUser.withLock { $0 = true }
             return
         }
         #endif
-        let isCurrentlyPremium = purchasedProductIds.contains(SubscriptionID.yearly.rawValue)
         DispatchQueue.main.async { [$isPremiumUser, widgetService] in
-            if isCurrentlyPremium != $isPremiumUser.wrappedValue {
-                Logger.products.info("Updating isCurrentlyPremium: \(isCurrentlyPremium)")
-                $isPremiumUser.withLock { $0 = isCurrentlyPremium }
+            if isPremium != $isPremiumUser.wrappedValue {
+                Logger.products.info("Updating isPremiumUser: \(isPremium)")
+                $isPremiumUser.withLock { $0 = isPremium }
                 widgetService.reloadAll()
             }
         }
@@ -107,14 +132,16 @@ extension LiveProductsService: ProductsService {
     var tips: [Product] {
         get async {
             await loadProductsIfNeeded()
-            return _tips
+            return await cache.tips
         }
     }
 
     var subscription: Product {
         get async throws {
             await loadProductsIfNeeded()
-            guard let subscription = _subscriptions.first else { throw SubscriptionError.noSubscriptionLoaded }
+            guard let subscription = await cache.subscriptions.first else {
+                throw SubscriptionError.noSubscriptionLoaded
+            }
             return subscription
         }
     }
@@ -132,6 +159,12 @@ extension LiveProductsService: ProductsService {
         listenForUpdates()
     }
 
+    /// Call this when the app becomes active (e.g. on `scenePhase == .active`),
+    /// so expirations that produce no transaction update are still picked up.
+    func refresh() async {
+        await refreshEntitlements()
+    }
+
     func purchase(_ product: Product) async throws -> Bool {
         let result = try await product.purchase()
 
@@ -139,7 +172,7 @@ extension LiveProductsService: ProductsService {
         case let .success(.verified(transaction)):
             Logger.products.info("Purchase succeed: \(transaction.productID)")
             await transaction.finish()
-            updatePurchasedProducts(for: transaction)
+            await refreshEntitlements()
             return true
         case let .success(.unverified(transaction, error)):
             Logger.products.info("Purchase failed: \(transaction.productID) \(error.localizedDescription)")
@@ -155,11 +188,17 @@ extension LiveProductsService: ProductsService {
     }
 
     func restore() async {
+        #if os(watchOS)
+        // AppStore.sync() may require sign-in UI, which isn't available on watchOS.
+        await refreshEntitlements()
+        #else
         do {
             try await AppStore.sync()
         } catch {
             Logger.products.error("Failed to restore purchases: \(error.localizedDescription)")
         }
+        await refreshEntitlements()
+        #endif
     }
 }
 

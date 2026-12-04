@@ -12,6 +12,7 @@ public protocol ProductsService {
     @discardableResult
     func purchase(_ product: Product) async throws -> Bool
     func restore() async
+    func refresh() async
 }
 
 // MARK: - Dependency
@@ -54,4 +55,5 @@ final class ProductsServiceMock: ProductsService {
     func load() {}
     func purchase(_ product: Product) async throws -> Bool { false }
     func restore() async {}
+    func refresh() async {}
 }

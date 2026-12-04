@@ -9,10 +9,15 @@ import Kingfisher
 @main
 struct BsuirScheduleWatchApp: App {
     @WKApplicationDelegateAdaptor private var appDelegate: WatchAppDelegate
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
         WindowGroup {
             RootView(store: appDelegate.store)
+        }
+        .onChange(of: scenePhase) { _, newPhase in
+            guard newPhase == .active else { return }
+            appDelegate.store.send(.appBecameActive)
         }
     }
 }
