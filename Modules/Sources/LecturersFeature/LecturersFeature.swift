@@ -96,7 +96,9 @@ public struct LecturersFeature {
         }
         .onChange(of: \.lecturers.loaded?.selectedLector) { _, selectedLector in
             Reduce { state, _ in
-                state.selectedLector = selectedLector.map { LectorScheduleFeature.State(lector: $0) }
+                if state.selectedLector?.lector != selectedLector {
+                    state.selectedLector = selectedLector.map { LectorScheduleFeature.State(lector: $0) }
+                }
                 return .none
             }
         }

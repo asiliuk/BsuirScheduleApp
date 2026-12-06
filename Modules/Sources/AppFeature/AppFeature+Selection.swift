@@ -3,26 +3,25 @@ import Favorites
 import ScheduleCore
 
 extension AppFeature.State {
-    mutating func handleInitialSelection(
-        favorites: FavoritesService,
-        pinnedScheduleService: PinnedScheduleService
-    ) {
-        if let pinnedSchedule = pinnedScheduleService.currentSchedule() {
+    mutating func handleInitialScreen(_ screen: InitialScreen) {
+        switch screen {
+        case .pinned(let source):
             selection = .pinned
-            pinnedTab.show(pinned: pinnedSchedule)
-            return
-        }
-
-        if let groupName = favorites.currentGroupNames.first {
+            pinnedTab.show(pinned: source)
+        case .group(let name):
             selection = .groups
-            groups.openGroup(named: groupName)
-            return
-        }
-
-        if let lectorId = favorites.currentLectorIds.first {
+            if let name {
+                groups.openGroup(named: name)
+            } else {
+                groups.reset()
+            }
+        case .lecturer(let id):
             selection = .lecturers
-            lecturers.openLector(id: lectorId)
-            return
+            if let id {
+                lecturers.openLector(id: id)
+            } else {
+                lecturers.reset()
+            }
         }
     }
 

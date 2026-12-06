@@ -52,7 +52,7 @@ extension LecturersFeature.State {
     }
 
     /// Present lector schedule on stack
-    mutating func presentLector(
+    mutating private func presentLector(
         _ lector: Employee?,
         displayType: ScheduleDisplayType = .continuous
     ) {
@@ -62,5 +62,6 @@ extension LecturersFeature.State {
             lector: lector,
             scheduleDisplayType: displayType
         )
+        lecturers.modify(\.loaded) { $0.selectedLector = lector }
     }
 }

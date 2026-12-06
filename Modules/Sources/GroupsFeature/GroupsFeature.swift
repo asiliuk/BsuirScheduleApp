@@ -46,7 +46,6 @@ public struct GroupsFeature {
             case showPremiumClubPinned
         }
 
-        case task
         case forceAddGroupButtonTapped
         case forceAddAlert(PresentationAction<ForceAddAlert.Action>)
 
@@ -63,9 +62,7 @@ public struct GroupsFeature {
     public var body: some ReducerOf<Self> {
         Reduce { state, action in
             switch action {
-            case .task:
-                // Very important to do in task if done in `onAppear`
-                // schedule screen is not properly loaded and got stuck in placeholder state
+            case .groups(.fetchFinished):
                 state.presentDeferredGroupIfNeeded()
                 return .none
 
@@ -112,7 +109,9 @@ public struct GroupsFeature {
         }
         .onChange(of: \.groups.loaded?.selectedGroupName) { _, selectedGroupName in
             Reduce { state, _ in
-                state.selectedGroup = selectedGroupName.map { GroupScheduleFeature.State(groupName: $0) }
+                if selectedGroupName != state.selectedGroup?.groupName {
+                    state.selectedGroup = selectedGroupName.map { GroupScheduleFeature.State(groupName: $0) }
+                }
                 return .none
             }
         }

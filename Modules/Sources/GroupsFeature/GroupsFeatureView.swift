@@ -52,7 +52,6 @@ public struct GroupsFeatureView: View {
             }
         }
         .navigationSplitViewStyle(.balanced)
-        .task { await store.send(.task).finish() }
         .forceAddAlert(store: $store.scope(state: \.forceAddAlert, action: \.forceAddAlert))
         .ignoresSafeArea(.container, edges: .top)
     }

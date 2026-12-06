@@ -47,8 +47,9 @@ extension GroupsFeature.State {
     }
 
     /// Present group schedule screen on the stack
-    mutating func presentGroup(_ groupName: String, displayType: ScheduleDisplayType = .continuous) {
+    mutating private func presentGroup(_ groupName: String, displayType: ScheduleDisplayType = .continuous) {
         path.removeAll()
         selectedGroup = .init(groupName: groupName, scheduleDisplayType: displayType)
+        groups.modify(\.loaded) { $0.selectedGroupName = groupName }
     }
 }

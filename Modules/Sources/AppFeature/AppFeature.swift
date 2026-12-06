@@ -33,7 +33,13 @@ public struct AppFeature {
         public init() {
             @Dependency(\.favorites) var favorites
             @Dependency(\.pinnedScheduleService) var pinnedScheduleService
-            self.handleInitialSelection(favorites: favorites, pinnedScheduleService: pinnedScheduleService)
+            let initialScreen = InitialScreen.initial(
+                isPremiumUser: pinnedTab.isPremiumUser,
+                pinned: pinnedScheduleService.currentSchedule(),
+                favoriteGroups: favorites.currentGroupNames,
+                favoriteLecturers: favorites.currentLectorIds
+            )
+            self.handleInitialScreen(initialScreen)
         }
     }
 
