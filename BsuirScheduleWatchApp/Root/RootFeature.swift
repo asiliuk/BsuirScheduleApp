@@ -137,6 +137,8 @@ private extension RootFeature.State {
             selection = .settings
         case .premiumClub:
             break
+        case .initialScreen:
+            handleInitialSelection()
         }
     }
 }

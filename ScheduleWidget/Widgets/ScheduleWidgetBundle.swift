@@ -7,5 +7,6 @@ struct ScheduleWidgetBundle: WidgetBundle {
         PinnedScheduleWidget()
         ExamsScheduleWidget()
         OnlyExamsScheduleWidget()
+        QuickOpenAppWidget()
     }
 }

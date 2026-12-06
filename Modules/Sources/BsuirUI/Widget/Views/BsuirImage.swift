@@ -1,6 +1,7 @@
 import SwiftUI
 
 public extension Image {
+    static let symbolBsuirLogo = Image("bsuir.logo.fill", bundle: .module)
     static let bsuirLogo = Image(uiImage: UIImage.bsuirLogo ?? UIImage())
 }
 

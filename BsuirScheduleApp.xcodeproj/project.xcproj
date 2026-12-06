@@ -104,6 +104,12 @@
           "path": "Widgets",
           "children": [
             {
+              "path": "QuickOpenAppWidget.swift",
+              "target-membership": [
+                "ScheduleWidgetExtension/compile-sources",
+                "ScheduleWidgetExtensionWatch/compile-sources",
+              ],
+            }, {
               "path": "ScheduleWidgetBundle.swift",
               "target-membership": [
                 "ScheduleWidgetExtension/compile-sources",
@@ -128,6 +134,12 @@
           "path": "Provider",
           "children": [
             {
+              "path": "OpenAppProvider.swift",
+              "target-membership": [
+                "ScheduleWidgetExtension/compile-sources",
+                "ScheduleWidgetExtensionWatch/compile-sources",
+              ],
+            }, {
               "kind": "group",
               "path": "Exams",
               "children": [

@@ -22,6 +22,7 @@ public enum Deeplink {
     case lector(_ id: Int, _ displayType: ScheduleDeeplinkDisplayType? = nil)
     case settings
     case premiumClub(source: PremiumClubDeeplinkSource? = nil)
+    case initialScreen
 }
 
 public let deeplinkRouter = OneOf {
@@ -73,6 +74,12 @@ public let deeplinkRouter = OneOf {
                 Field("source", .string.representing(PremiumClubDeeplinkSource.self))
             }
         }
+    }
+
+    //initial_screen
+    Route(.case(\Deeplink.Cases.initialScreen)) {
+        bsuirScheduleScheme
+        Path { "initial_screen" }
     }
 }
 private let scheduleDisplayType = Query {

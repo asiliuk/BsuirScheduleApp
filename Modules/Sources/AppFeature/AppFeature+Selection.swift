@@ -1,9 +1,22 @@
 import Foundation
 import Favorites
 import ScheduleCore
+import Dependencies
+import BsuirCore
+import Sharing
 
 extension AppFeature.State {
-    mutating func handleInitialScreen(_ screen: InitialScreen) {
+    mutating func handleInitialScreen() {
+        @SharedReader(.isPremiumUser) var isPremiumUser
+        @Dependency(\.favorites) var favorites
+        @Dependency(\.pinnedScheduleService) var pinnedScheduleService
+        let screen = InitialScreen.initial(
+            isPremiumUser: isPremiumUser,
+            pinned: pinnedScheduleService.currentSchedule(),
+            favoriteGroups: favorites.currentGroupNames,
+            favoriteLecturers: favorites.currentLectorIds
+        )
+
         switch screen {
         case .pinned(let source):
             selection = .pinned

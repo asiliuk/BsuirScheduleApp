@@ -25,6 +25,8 @@ extension AppFeature {
         case let .premiumClub(source):
             state.selection = .settings
             state.settings.openPremiumClub(source: .init(deeplinkSource: source))
+        case .initialScreen:
+            state.handleInitialScreen()
         }
     }
 

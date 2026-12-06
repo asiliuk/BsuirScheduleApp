@@ -6,6 +6,7 @@ public enum WidgetTimeline: String, Sendable {
     case pinnedSchedule = "PinnedScheduleWidget"
     case examsSchedule = "ExamsScheduleWidget"
     case onlyExamsSchedule = "OnlyExamsScheduleWidget"
+    case quickOpen = "QuickOpenApp"
 }
 
 public struct WidgetService {
