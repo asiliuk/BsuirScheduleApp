@@ -9,6 +9,7 @@ struct RootFeature {
         var pinned = PinnedFeature.State()
         var groups = GroupsFeature.State()
         var lecturers = LecturersFeature.State()
+        var settings = SettingsFeature.State()
         var freeLove = FreeLoveFeature.State()
     }
 
@@ -18,6 +19,7 @@ struct RootFeature {
         case pinned(PinnedFeature.Action)
         case groups(GroupsFeature.Action)
         case lecturers(LecturersFeature.Action)
+        case settings(SettingsFeature.Action)
         case freeLove(FreeLoveFeature.Action)
     }
 
@@ -28,7 +30,7 @@ struct RootFeature {
             switch action {
             case .appBecameActive:
                 return .run { _ in await productsService.refresh() }
-            case .pinned, .groups, .lecturers, .freeLove:
+            case .pinned, .groups, .lecturers, .settings, .freeLove:
                 return .none
             }
         }
@@ -43,6 +45,10 @@ struct RootFeature {
 
         Scope(\.lecturers, action: \.lecturers) {
             LecturersFeature()
+        }
+
+        Scope(\.settings, action: \.settings) {
+            SettingsFeature()
         }
 
         Scope(\.freeLove, action: \.freeLove) {
