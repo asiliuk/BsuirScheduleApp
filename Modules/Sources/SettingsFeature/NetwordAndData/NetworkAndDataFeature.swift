@@ -71,25 +71,3 @@ public struct NetworkAndDataFeature {
         }
     }
 }
-
-// MARK: - AlertState
-
-private extension AlertState where Action == NetworkAndDataFeature.Action.AlertAction {
-    static let clearCache = AlertState {
-        TextState("alert.clearCache.title")
-    } message: {
-        TextState("alert.clearCache.message")
-    }
-
-    static let clearWhatsNew = AlertState {
-        TextState("alert.clearWhatsNewCache.title")
-    } message: {
-        TextState("alert.clearWhatsNewCache.message")
-    }
-
-    static let reloadWidgets = AlertState {
-        TextState("alert.reloadWidgets.title")
-    } message: {
-        TextState("alert.reloadWidgets.message")
-    }
-}
