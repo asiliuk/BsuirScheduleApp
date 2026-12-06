@@ -13,7 +13,7 @@ extension DependencyValues {
 }
 
 private enum NetworkReachabilityTrackerKey: DependencyKey {
-    #if canImport(SystemConfiguration)
+    #if canImport(SystemConfiguration) || canImport(Network)
     static let liveValue = NetworkReachabilityTracker(
         track: NetworkReachability.live
     )

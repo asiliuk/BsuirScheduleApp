@@ -45,8 +45,8 @@ final class LiveProductsService {
     private func loadProductsIfNeeded() async {
         guard await !cache.isLoaded else { return }
 
-        let tipsIds = TipID.allCases.map(\.rawValue)
-        let subscriptionIds = SubscriptionID.allCases.map(\.rawValue)
+        let tipsIds = BsuirProduct.TipID.allCases.map(\.rawValue)
+        let subscriptionIds = BsuirProduct.SubscriptionID.allCases.map(\.rawValue)
         do {
             let products = try await Product.products(for: tipsIds + subscriptionIds)
             await cache.set(
@@ -92,7 +92,7 @@ final class LiveProductsService {
             if isActive { activeIds.insert(transaction.productID) }
         }
 
-        updatePremiumState(isPremium: activeIds.contains(SubscriptionID.yearly.rawValue))
+        updatePremiumState(isPremium: activeIds.contains(BsuirProduct.SubscriptionID.yearly.rawValue))
     }
 
     private func logAppEnvironment() async {
@@ -148,7 +148,7 @@ extension LiveProductsService: ProductsService {
 
     var subscriptionStatus: Product.SubscriptionInfo.Status? {
         get async {
-            let result = await Transaction.currentEntitlement(for: SubscriptionID.yearly.rawValue)
+            let result = await Transaction.currentEntitlement(for: BsuirProduct.SubscriptionID.yearly.rawValue)
             guard case let .verified(transaction) = result else { return nil }
             return await transaction.subscriptionStatus
         }
@@ -204,14 +204,14 @@ extension LiveProductsService: ProductsService {
 
 // MARK: - ID
 
-private extension LiveProductsService {
-    enum TipID: String, CaseIterable {
+public enum BsuirProduct {
+    public enum TipID: String, CaseIterable {
         case small = "com.saute.bsuir_schedule.tips.small"
         case medium = "com.saute.bsuir_schedule.tips.medium"
         case large = "com.saute.bsuir_schedule.tips.large"
     }
 
-    enum SubscriptionID: String, CaseIterable {
+    public enum SubscriptionID: String, CaseIterable {
         case yearly = "com.saute.bsuir_schedule.premium_club.yearly"
     }
 }

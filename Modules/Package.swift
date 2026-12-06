@@ -38,6 +38,9 @@ let package = Package(
         .library(
             name: "WatchSyncLive",
             targets: ["WatchSyncLive"]),
+        .library(
+            name: "ReachabilityFeature",
+            targets: ["ReachabilityFeature"]),
     ],
     dependencies: [
          .package(url: "https://github.com/onevcat/Kingfisher.git", from: "8.0.0"),

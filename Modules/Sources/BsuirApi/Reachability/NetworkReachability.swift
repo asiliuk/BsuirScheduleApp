@@ -11,7 +11,7 @@ extension NetworkReachability {
     }
 }
 
-#if canImport(SystemConfiguration)
+#if canImport(SystemConfiguration) || canImport(Network)
 extension NetworkReachability {
     public static func live(host: String) -> Self {
         let reachabilityManager = NetworkReachabilityManager(host: host)

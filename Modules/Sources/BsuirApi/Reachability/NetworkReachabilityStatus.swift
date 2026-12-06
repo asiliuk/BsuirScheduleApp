@@ -40,4 +40,19 @@ extension SCNetworkReachabilityFlags {
     var isActuallyReachable: Bool { isReachable && (!isConnectionRequired || canConnectWithoutUserInteraction) }
     var isCellular: Bool { contains(.isWWAN) }
 }
+#elseif canImport(Network)
+import Network
+
+extension NetworkReachabilityStatus {
+    init(_ path: NWPath) {
+        switch path.status {
+        case .satisfied:
+            self = path.usesInterfaceType(.cellular) ? .reachable(.cellular) : .reachable(.ethernetOrWiFi)
+        case .unsatisfied, .requiresConnection:
+            self = .notReachable
+        @unknown default:
+            self = .unknown
+        }
+    }
+}
 #endif
