@@ -2,29 +2,29 @@ import SwiftUI
 import ComposableArchitecture
 
 struct RootView: View {
-    let store: StoreOf<RootFeature>
+    @Bindable var store: StoreOf<RootFeature>
 
     var body: some View {
-        TabView {
-            Tab {
+        TabView(selection: $store.selection.sending(\.setSelection)) {
+            Tab(value: .pinned) {
                 PinnedFeatureView(
                     store: store.scope(\.pinned, action: \.pinned)
                 )
             }
 
-            Tab {
+            Tab(value: .groups) {
                 GroupsFeatureView(
                     store: store.scope(\.groups, action: \.groups)
                 )
             }
 
-            Tab {
+            Tab(value: .lecturers) {
                 LecturersFeatureView(
                     store: store.scope(\.lecturers, action: \.lecturers)
                 )
             }
 
-            Tab {
+            Tab(value: .settings) {
                 SettingsFeatureView(
                     store: store.scope(\.settings, action: \.settings)
                 )

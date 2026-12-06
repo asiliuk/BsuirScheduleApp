@@ -43,3 +43,16 @@ struct GroupsFeature {
         }
     }
 }
+
+// MARK: - Navigation
+
+extension GroupsFeature.State {
+    mutating func reset() {
+        path.removeAll()
+    }
+
+    mutating func openGroup(name: String) {
+        reset()
+        path.append(ScheduleFeature.State(source: .group(name: name), showMark: true))
+    }
+}

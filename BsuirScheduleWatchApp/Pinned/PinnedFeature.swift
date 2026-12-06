@@ -46,3 +46,11 @@ struct PinnedFeature {
         }
     }
 }
+
+// MARK: - Navigation
+
+extension PinnedFeature.State {
+    mutating func open(source: ScheduleSource) {
+        schedule = ScheduleFeature.State(source: source, showMark: false)
+    }
+}
