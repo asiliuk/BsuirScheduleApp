@@ -90,7 +90,6 @@ public struct SettingsFeatureView: View {
             ) { store in
                 WhatsNewFeatureView(store: store)
             }
-            .toolbar(removing: .sidebarToggle)
         } detail: {
             if let destinationStore = store.scope(state: \.destination, action: \.destination.presented) {
                 switch destinationStore.case {
