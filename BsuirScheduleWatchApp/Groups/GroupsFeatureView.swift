@@ -15,6 +15,7 @@ struct GroupsFeatureView: View {
             } loaded: { store, refresh in
                 LoadedGroupsView(store: store, refresh: refresh)
             }
+            .navigationTitle(.screenGroupsTitle)
         } destination: { store in
             ScheduleFeatureView(store: store)
         }

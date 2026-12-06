@@ -15,6 +15,7 @@ struct LecturersFeatureView: View {
             } loaded: { store, refresh in
                 LoadedLecturersFeatureView(store: store, refresh: refresh)
             }
+            .navigationTitle(.screenLecturersTitle)
         } destination: { store in
             ScheduleFeatureView(store: store)
         }
