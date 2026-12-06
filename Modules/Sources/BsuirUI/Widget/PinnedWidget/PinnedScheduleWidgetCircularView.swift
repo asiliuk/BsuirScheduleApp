@@ -14,7 +14,9 @@ public struct PinnedScheduleWidgetCircularView: View {
     }
     
     public var body: some View {
-        Group {
+        ZStack {
+            AccessoryWidgetBackground()
+
             switch config.content {
             case .noPinned:
                 NoPinSymbol()
