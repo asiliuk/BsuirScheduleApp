@@ -5,6 +5,7 @@ import Favorites
 import ScheduleCore
 import Deeplinking
 import URLRouting
+import BsuirApi
 
 @Reducer
 struct RootFeature {
@@ -120,6 +121,10 @@ private extension RootFeature.State {
         // TODO: Handle `displayType` from deeplink
         switch deeplink {
         case .pinned:
+            selection = .pinned
+        case .group(let name, _) where pinned.schedule?.source.groupName == name:
+            selection = .pinned
+        case .lector(let id, _) where pinned.schedule?.source.lector?.id == id:
             selection = .pinned
         case .groups:
             selection = .groups
