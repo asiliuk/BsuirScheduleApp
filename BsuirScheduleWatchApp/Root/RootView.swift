@@ -29,12 +29,6 @@ struct RootView: View {
                     store: store.scope(\.settings, action: \.settings)
                 )
             }
-
-            Tab {
-                FreeLoveView(
-                    store: store.scope(\.freeLove, action: \.freeLove)
-                )
-            }
         }
     }
 }

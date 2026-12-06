@@ -10,7 +10,6 @@ struct RootFeature {
         var groups = GroupsFeature.State()
         var lecturers = LecturersFeature.State()
         var settings = SettingsFeature.State()
-        var freeLove = FreeLoveFeature.State()
     }
 
     enum Action {
@@ -20,7 +19,6 @@ struct RootFeature {
         case groups(GroupsFeature.Action)
         case lecturers(LecturersFeature.Action)
         case settings(SettingsFeature.Action)
-        case freeLove(FreeLoveFeature.Action)
     }
 
     @Dependency(\.productsService) var productsService
@@ -30,7 +28,7 @@ struct RootFeature {
             switch action {
             case .appBecameActive:
                 return .run { _ in await productsService.refresh() }
-            case .pinned, .groups, .lecturers, .settings, .freeLove:
+            case .pinned, .groups, .lecturers, .settings:
                 return .none
             }
         }
@@ -49,10 +47,6 @@ struct RootFeature {
 
         Scope(\.settings, action: \.settings) {
             SettingsFeature()
-        }
-
-        Scope(\.freeLove, action: \.freeLove) {
-            FreeLoveFeature()
         }
     }
 }
