@@ -30,5 +30,6 @@ struct RootView: View {
                 )
             }
         }
+        .onOpenURL { store.send(.handleDeeplink($0)) }
     }
 }

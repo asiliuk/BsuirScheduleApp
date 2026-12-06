@@ -41,6 +41,9 @@ let package = Package(
         .library(
             name: "ReachabilityFeature",
             targets: ["ReachabilityFeature"]),
+        .library(
+            name: "Deeplinking",
+            targets: ["Deeplinking"]),
     ],
     dependencies: [
          .package(url: "https://github.com/onevcat/Kingfisher.git", from: "8.0.0"),

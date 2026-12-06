@@ -3,6 +3,8 @@ import ComposableArchitecture
 import BsuirCore
 import Favorites
 import ScheduleCore
+import Deeplinking
+import URLRouting
 
 @Reducer
 struct RootFeature {
@@ -29,6 +31,7 @@ struct RootFeature {
     enum Action {
         case appBecameActive
         case setSelection(Selection)
+        case handleDeeplink(URL)
 
         case pinned(PinnedFeature.Action)
         case groups(GroupsFeature.Action)
@@ -45,6 +48,14 @@ struct RootFeature {
                 return .run { _ in await productsService.refresh() }
             case .setSelection(let selection):
                 state.selection = selection
+                return .none
+            case .handleDeeplink(let url):
+                do {
+                    let deeplink = try deeplinkRouter.match(url: url)
+                    state.handleDeeplink(deeplink)
+                } catch {
+                    assertionFailure("Failed to parse deeplink. \(error.localizedDescription)")
+                }
                 return .none
             case .pinned, .groups, .lecturers, .settings:
                 return .none
@@ -102,6 +113,30 @@ private extension RootFeature.State {
             } else {
                 lecturers.reset()
             }
+        }
+    }
+
+    mutating func handleDeeplink(_ deeplink: Deeplink) {
+        // TODO: Handle `displayType` from deeplink
+        switch deeplink {
+        case .pinned:
+            selection = .pinned
+        case .groups:
+            selection = .groups
+            groups.reset()
+        case .group(let name, _):
+            selection = .groups
+            groups.openGroup(name: name)
+        case .lecturers:
+            selection = .lecturers
+            lecturers.reset()
+        case .lector(let id, _):
+            selection = .lecturers
+            lecturers.openLecturer(id: id)
+        case .settings:
+            selection = .settings
+        case .premiumClub:
+            break
         }
     }
 }
