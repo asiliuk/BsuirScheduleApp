@@ -13,7 +13,7 @@ struct ExamsScheduleEntry: TimelineEntry {
 
 extension ExamsScheduleEntry {
     static let placeholder = ExamsScheduleEntry(config: .placeholder)
-    static let noPinned = ExamsScheduleEntry(config: .noPinned(deeplink: deeplinkRouter.url(for: .groups)))
+    static let noPinned = ExamsScheduleEntry(config: .noPinned(deeplink: deeplinkRouter.url(for: .initialScreen)))
     static let premiumLocked = ExamsScheduleEntry(config: .noPinned(deeplink: deeplinkRouter.url(for: .pinned())))
     static func preview(onlyExams: Bool) -> Self { ExamsScheduleEntry(config: .preview(onlyExams: onlyExams)) }
     
