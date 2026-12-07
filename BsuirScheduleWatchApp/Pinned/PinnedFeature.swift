@@ -30,12 +30,14 @@ struct PinnedFeature {
             switch action {
             case .task:
                 return .run { [pinnedSchedule] send in
-                    for await source in pinnedSchedule().values {
+                    for await source in pinnedSchedule().removeDuplicates().values {
                         await send(.setPinnedSchedule(source))
                     }
                 }
             case .setPinnedSchedule(let source):
-                state.schedule = source.map { ScheduleFeature.State(source: $0, showMark: false) }
+                if state.schedule?.source != source {
+                    state.schedule = source.map { ScheduleFeature.State(source: $0, showMark: false) }
+                }
                 return .none
             case .schedule:
                 return .none
