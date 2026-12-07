@@ -9,15 +9,23 @@ struct ContinuousScheduleFeatureView: View {
         if store.days.isEmpty {
             ScheduleEmptyView()
         } else {
-            List {
-                ForEach(store.scope(\.days, action: \.days)) { store in
-                    DaySectionFeatureView(
-                        store: store,
-                        showPairWeeks: false
-                    )
-                }
+            ScrollViewReader { proxy in
+                List {
+                    ForEach(store.scope(\.days, action: \.days)) { store in
+                        DaySectionFeatureView(
+                            store: store,
+                            showPairWeeks: false
+                        )
+                    }
 
-                LoadMoreView(store: store)
+                    LoadMoreView(store: store)
+                }
+                .onChange(of: store.relevantPairId) { _, id in
+                    if let id {
+                        proxy.scrollTo(id, anchor: .center)
+                        store.send(.didScrollToPair)
+                    }
+                }
             }
             .task {
                 await store.send(.task).finish()

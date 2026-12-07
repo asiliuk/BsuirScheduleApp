@@ -64,3 +64,11 @@ private extension ScheduleFeature {
         }
     }
 }
+
+// MARK: - Navigation
+
+extension ScheduleFeature.State {
+    mutating func reset() {
+        schedule.modify(\.loaded) { $0.reset() }
+    }
+}

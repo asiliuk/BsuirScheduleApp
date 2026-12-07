@@ -53,4 +53,8 @@ extension PinnedFeature.State {
     mutating func open(source: ScheduleSource) {
         schedule = ScheduleFeature.State(source: source, showMark: false)
     }
+
+    mutating func reset() {
+        schedule?.reset()
+    }
 }

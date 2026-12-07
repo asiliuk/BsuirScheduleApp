@@ -13,7 +13,7 @@ struct PairRowView: View {
         Button {
             store.send(.rowTapped)
         } label: {
-            if store.pair.matches(filteringMode: pairFilteringMode) {
+            if store.pair.isFiltered(by: pairFilteringMode) {
                 FilteredPairCell(
                     pair: store.pair,
                     showWeeks: store.showWeeks

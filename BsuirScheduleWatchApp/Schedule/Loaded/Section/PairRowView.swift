@@ -8,7 +8,7 @@ struct PairRowView: View {
     @Environment(\.pairFilteringMode) var pairFilteringMode
 
     var body: some View {
-        if pair.matches(filteringMode: pairFilteringMode) {
+        if pair.isFiltered(by: pairFilteringMode) {
             PairView(
                 pair: pair,
                 distribution: .oneLineVertical,

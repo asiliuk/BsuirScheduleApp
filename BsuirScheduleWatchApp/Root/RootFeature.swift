@@ -120,12 +120,11 @@ private extension RootFeature.State {
     mutating func handleDeeplink(_ deeplink: Deeplink) {
         // TODO: Handle `displayType` from deeplink
         switch deeplink {
-        case .pinned:
+        case .pinned,
+            .group(pinned.schedule?.source.groupName, _),
+            .lector(pinned.schedule?.source.lector?.id, _):
             selection = .pinned
-        case .group(let name, _) where pinned.schedule?.source.groupName == name:
-            selection = .pinned
-        case .lector(let id, _) where pinned.schedule?.source.lector?.id == id:
-            selection = .pinned
+            pinned.reset()
         case .groups:
             selection = .groups
             groups.reset()

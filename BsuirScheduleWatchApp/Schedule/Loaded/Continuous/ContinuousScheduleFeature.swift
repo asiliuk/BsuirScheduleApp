@@ -15,6 +15,8 @@ struct ContinuousScheduleFeature {
         var weekSchedule: WeekSchedule?
         var loadMore: Bool = true
 
+        var relevantPairId: UUID?
+
         init(
             schedule: DaySchedule,
             startDate: Date?,
@@ -43,6 +45,7 @@ struct ContinuousScheduleFeature {
     enum Action {
         case task
         case loadMore
+        case didScrollToPair
         case days(IdentifiedActionOf<DaySectionFeature>)
     }
 
@@ -57,6 +60,9 @@ struct ContinuousScheduleFeature {
                 return .none
             case .loadMore:
                 state.load(count: 5, calendar: calendar, universityCalendar: universityCalendar)
+                return .none
+            case .didScrollToPair:
+                state.relevantPairId = nil
                 return .none
             case .days:
                 return .none

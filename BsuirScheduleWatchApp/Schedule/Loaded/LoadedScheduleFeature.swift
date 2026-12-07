@@ -1,13 +1,14 @@
 import Foundation
 import ScheduleCore
 import ComposableArchitecture
+import BsuirUI
 
 @Reducer
 struct LoadedScheduleFeature {
     @ObservableState
     struct State {
         var title: String {
-            guard let subgroup = viewOptions.subgroup?.selected else { return source.title}
+            guard let subgroup = viewOptions.subgroup?.selected else { return source.title }
             return "\(source.title)/\(subgroup)"
         }
 
@@ -81,6 +82,7 @@ struct LoadedScheduleFeature {
             switch action {
             case .onAppear:
                 state.$sharedNow.withLock { $0 = now }
+                state.updateRelevantPair()
                 return .none
             case .exams(.delegate(let action)):
                 switch action {
@@ -118,5 +120,26 @@ struct LoadedScheduleFeature {
         Scope(\.exams, action: \.exams) {
             ExamsScheduleFeature()
         }
+    }
+}
+
+// MARK: - Navigation
+
+extension LoadedScheduleFeature.State {
+    mutating func reset() {
+        updateRelevantPair()
+    }
+}
+
+// MARK: - Relevant Pair
+
+extension LoadedScheduleFeature.State {
+    mutating func updateRelevantPair() {
+        let filteringMode = (viewOptions.subgroup?.selected).map(PairFilteringMode.keepingSubgroup) ?? .noFiltering
+        let relevantContinuousPair = continuous.days.lazy
+            .flatMap { $0.pairs }
+            .filter { !$0.isFiltered(by: filteringMode) }
+            .first { $0.progress.value < 1 }
+        continuous.relevantPairId = relevantContinuousPair?.id
     }
 }

@@ -13,7 +13,7 @@ extension EnvironmentValues {
 }
 
 extension PairViewModel {
-    public func matches(filteringMode: PairFilteringMode) -> Bool {
+    public func isFiltered(by filteringMode: PairFilteringMode) -> Bool {
         switch filteringMode {
         case .filter: true
         case .keepingSubgroup(let keepSubgroup): subgroup != 0 && keepSubgroup != subgroup

@@ -15,6 +15,7 @@ struct DaySectionFeatureView: View {
                     pair: pair,
                     showWeeks: showPairWeeks
                 )
+                .id(pair.id)
             }
         } header: {
             ScheduleDateTitle(
