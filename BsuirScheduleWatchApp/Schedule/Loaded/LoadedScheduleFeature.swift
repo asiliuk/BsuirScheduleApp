@@ -140,6 +140,6 @@ extension LoadedScheduleFeature.State {
             .flatMap { $0.pairs }
             .filter { !$0.isFiltered(by: filteringMode) }
             .first { $0.progress.value < 1 }
-        continuous.relevantPairId = relevantContinuousPair?.id
+        continuous.relevantPairScrollRequest = relevantContinuousPair.map { ScrollRequest(id: $0.id) }
     }
 }

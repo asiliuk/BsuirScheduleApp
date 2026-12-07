@@ -3,6 +3,11 @@ import ComposableArchitecture
 import ScheduleCore
 import BsuirApi
 
+struct ScrollRequest<ID: Hashable>: Equatable {
+    let id: ID
+    let token = UUID()
+}
+
 @Reducer
 struct ContinuousScheduleFeature {
     @ObservableState
@@ -15,7 +20,7 @@ struct ContinuousScheduleFeature {
         var weekSchedule: WeekSchedule?
         var loadMore: Bool = true
 
-        var relevantPairId: UUID?
+        var relevantPairScrollRequest: ScrollRequest<UUID>?
 
         init(
             schedule: DaySchedule,
@@ -45,7 +50,6 @@ struct ContinuousScheduleFeature {
     enum Action {
         case task
         case loadMore
-        case didScrollToPair
         case days(IdentifiedActionOf<DaySectionFeature>)
     }
 
@@ -60,9 +64,6 @@ struct ContinuousScheduleFeature {
                 return .none
             case .loadMore:
                 state.load(count: 5, calendar: calendar, universityCalendar: universityCalendar)
-                return .none
-            case .didScrollToPair:
-                state.relevantPairId = nil
                 return .none
             case .days:
                 return .none

@@ -20,10 +20,9 @@ struct ContinuousScheduleFeatureView: View {
 
                     LoadMoreView(store: store)
                 }
-                .onChange(of: store.relevantPairId) { _, id in
-                    if let id {
+                .onChange(of: store.relevantPairScrollRequest) { _, request in
+                    if let id = request?.id {
                         proxy.scrollTo(id, anchor: .center)
-                        store.send(.didScrollToPair)
                     }
                 }
             }
