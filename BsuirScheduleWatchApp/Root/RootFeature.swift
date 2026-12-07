@@ -9,7 +9,7 @@ import BsuirApi
 
 @Reducer
 struct RootFeature {
-    enum Selection: Hashable {
+    nonisolated enum Selection: Hashable {
         case pinned
         case groups
         case lecturers
@@ -19,6 +19,8 @@ struct RootFeature {
     @ObservableState
     struct State {
         var selection: Selection = .pinned
+        var isPremiumClubShown = false
+
         var pinned = PinnedFeature.State()
         var groups = GroupsFeature.State()
         var lecturers = LecturersFeature.State()
@@ -29,27 +31,27 @@ struct RootFeature {
         }
     }
 
-    enum Action {
+    enum Action: BindableAction {
         case appBecameActive
-        case setSelection(Selection)
         case handleDeeplink(URL)
 
         case pinned(PinnedFeature.Action)
         case groups(GroupsFeature.Action)
         case lecturers(LecturersFeature.Action)
         case settings(SettingsFeature.Action)
+
+        case binding(BindingAction<State>)
     }
 
     @Dependency(\.productsService) var productsService
 
     var body: some Reducer<State, Action> {
+        BindingReducer()
+
         Reduce { state, action in
             switch action {
             case .appBecameActive:
                 return .run { _ in await productsService.refresh() }
-            case .setSelection(let selection):
-                state.selection = selection
-                return .none
             case .handleDeeplink(let url):
                 do {
                     let deeplink = try deeplinkRouter.match(url: url)
@@ -58,7 +60,15 @@ struct RootFeature {
                     assertionFailure("Failed to parse deeplink. \(error.localizedDescription)")
                 }
                 return .none
-            case .pinned, .groups, .lecturers, .settings:
+
+            case .pinned(.schedule(.delegate(.showPremiumClub))),
+                .groups(.path(.element(_, .delegate(.showPremiumClub)))),
+                .lecturers(.path(.element(_, .delegate(.showPremiumClub)))),
+                .pinned(.delegate(.showPremiumClub)):
+                state.isPremiumClubShown = true
+                return .none
+
+            case .pinned, .groups, .lecturers, .settings, .binding:
                 return .none
             }
         }

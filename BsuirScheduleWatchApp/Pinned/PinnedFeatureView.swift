@@ -8,7 +8,9 @@ struct PinnedFeatureView: View {
     var body: some View {
         NavigationStack {
             if !store.isPremiumUser {
-                PinnedScheduleLockedView(onLearnMoreTapped: {})
+                PinnedScheduleLockedView(
+                    onLearnMoreTapped: { store.send(.onLearnMoreTapped) }
+                )
             } else if let store = store.scope(\.schedule, action: \.schedule) {
                 ScheduleFeatureView(store: store)
             } else {

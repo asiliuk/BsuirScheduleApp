@@ -16,7 +16,12 @@ struct ScheduleFeature {
     }
 
     enum Action {
+        enum Delegate {
+            case showPremiumClub
+        }
+
         case schedule(LoadingActionOf<LoadedScheduleFeature>)
+        case delegate(Delegate)
     }
 
     @Dependency(\.apiClient) var apiClient
@@ -30,7 +35,12 @@ struct ScheduleFeature {
                     source: state.source,
                     response: state.schedule.loaded?.response
                 )
-            case .schedule:
+            case .schedule(.loaded(.delegate(let action))):
+                switch action {
+                case .showPremiumClub:
+                    return .send(.delegate(.showPremiumClub))
+                }
+            case .schedule, .delegate:
                 return .none
             }
         }

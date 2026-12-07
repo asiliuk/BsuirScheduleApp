@@ -5,7 +5,7 @@ struct RootView: View {
     @Bindable var store: StoreOf<RootFeature>
 
     var body: some View {
-        TabView(selection: $store.selection.sending(\.setSelection)) {
+        TabView(selection: $store.selection) {
             Tab(value: .pinned) {
                 PinnedFeatureView(
                     store: store.scope(\.pinned, action: \.pinned)
@@ -31,5 +31,8 @@ struct RootView: View {
             }
         }
         .onOpenURL { store.send(.handleDeeplink($0)) }
+        .sheet(isPresented: $store.isPremiumClubShown) {
+            PremiumClubView()
+        }
     }
 }

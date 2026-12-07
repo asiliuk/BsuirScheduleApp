@@ -12,7 +12,7 @@ struct SettingsFeatureView: View {
             List {
                 Section {
                     NavigationLink {
-                        SubscriptionStoreView(productIDs: BsuirProduct.SubscriptionID.allCases.map(\.rawValue))
+                        PremiumClubView()
                     } label: {
                         Label {
                             Text(.screenPremiumClubNavigationTitle)
@@ -45,6 +45,12 @@ struct SettingsFeatureView: View {
             }
             .navigationTitle(.screenSettingsNavigationTitle)
         }
+    }
+}
+
+struct PremiumClubView: View {
+    var body: some View {
+        SubscriptionStoreView(productIDs: BsuirProduct.SubscriptionID.allCases.map(\.rawValue))
     }
 }
 

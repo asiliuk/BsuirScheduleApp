@@ -67,12 +67,18 @@ struct LoadedScheduleFeature {
     }
 
     enum Action {
+        enum Delegate {
+            case showPremiumClub
+        }
+
         case onAppear
         case continuous(ContinuousScheduleFeature.Action)
         case day(DayScheduleFeature.Action)
         case exams(ExamsScheduleFeature.Action)
         case viewOptions(ScheduleViewOptionsFeature.Action)
         case mark(ScheduleMarkFeature.Action)
+
+        case delegate(Delegate)
     }
 
     @Dependency(\.date.now) var now
@@ -93,11 +99,9 @@ struct LoadedScheduleFeature {
             case .mark(.delegate(let action)):
                 switch action {
                 case .showPremiumClub:
-                    // TODO: Handle premium club navigation
-                    print("=== Navigate to Premium Club ===")
-                    return .none
+                    return .send(.delegate(.showPremiumClub))
                 }
-            case .continuous, .day, .exams, .viewOptions, .mark:
+            case .continuous, .day, .exams, .viewOptions, .mark, .delegate:
                 return .none
             }
         }

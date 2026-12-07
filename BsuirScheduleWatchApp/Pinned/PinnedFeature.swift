@@ -18,9 +18,15 @@ struct PinnedFeature {
     }
 
     enum Action {
+        enum Delegate {
+            case showPremiumClub
+        }
+
         case task
+        case onLearnMoreTapped
         case setPinnedSchedule(ScheduleSource?)
         case schedule(ScheduleFeature.Action)
+        case delegate(Delegate)
     }
 
     @Dependency(\.pinnedScheduleService.schedule) var pinnedSchedule
@@ -39,7 +45,9 @@ struct PinnedFeature {
                     state.schedule = source.map { ScheduleFeature.State(source: $0, showMark: false) }
                 }
                 return .none
-            case .schedule:
+            case .onLearnMoreTapped:
+                return .send(.delegate(.showPremiumClub))
+            case .schedule, .delegate:
                 return .none
             }
         }
