@@ -19,7 +19,7 @@ jobs:
           
   test:
     name: Build and Test BsuirSchedule using any available iPhone simulator
-    runs-on: macos-26
+    runs-on: macos-27
 
     steps:
       - name: Checkout
