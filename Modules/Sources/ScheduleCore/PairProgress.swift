@@ -1,6 +1,8 @@
 import Foundation
 import SwiftUI
 import Combine
+import Dependencies
+
 
 public final class PairProgress: ObservableObject {
     @Published private(set) public var value: Double
@@ -27,12 +29,14 @@ extension PairProgress {
     }
 
     public static func updating(start: Date, end: Date) -> Self {
-        .init(
+        @Dependency(\.date) var date
+        return .init(
             Timer
                 .publish(every: 60, on: .main, in: .default)
                 .autoconnect()
-                .prepend(Date())
-                .map { progress(at: $0, from: start, to: end) }
+                .map { _ in Void() }
+                .prepend(Void())
+                .map { _ in progress(at: date.now, from: start, to: end) }
                 .eraseToAnyPublisher()
         )
     }
