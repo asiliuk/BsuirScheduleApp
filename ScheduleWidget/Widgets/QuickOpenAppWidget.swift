@@ -12,6 +12,19 @@ struct QuickOpenAppWidget: Widget {
         }
         .configurationDisplayName("widget.quickOpen.displayName")
         .description("widget.quickOpen.description")
-        .supportedFamilies([.accessoryCircular])
+        .supportedFamilies(supportedFamilies)
+
     }
+
+    #if os(iOS)
+    private let supportedFamilies: [WidgetFamily] = [
+        .accessoryCircular,
+    ]
+    #elseif os(watchOS)
+    private let supportedFamilies: [WidgetFamily] = [
+        .accessoryCircular,
+        .accessoryInline,
+        .accessoryCorner,
+    ]
+    #endif
 }

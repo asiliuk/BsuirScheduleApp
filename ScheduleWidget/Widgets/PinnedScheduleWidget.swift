@@ -40,6 +40,7 @@ struct PinnedScheduleWidget: Widget {
         .accessoryCircular,
         .accessoryRectangular,
         .accessoryInline,
+        .accessoryCorner,
     ]
     #endif
 }
@@ -65,7 +66,9 @@ struct PinnedScheduleWidgetEntryView: View {
                 PinnedScheduleWidgetRectangularView(config: entry.config)
             case .accessoryInline:
                 PinnedScheduleWidgetInlineView(config: entry.config)
-            case .systemExtraLargePortrait, .accessoryCorner:
+            case .accessoryCorner:
+                PinnedScheduleWidgetCornerView(config: entry.config)
+            case .systemExtraLargePortrait:
                 EmptyView()
             @unknown default:
                 EmptyView()

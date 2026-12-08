@@ -10,7 +10,7 @@ public struct QuickOpenAppWidgetView: View {
             AccessoryWidgetBackground()
             Image.symbolBsuirLogo
                 .symbolRenderingMode(.monochrome)
-                .font(.system(size: 30))
+                .font(.title)
                 .widgetAccentable()
         }
         .containerBackground(for: .widget) { Color.clear }

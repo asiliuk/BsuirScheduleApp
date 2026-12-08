@@ -21,11 +21,11 @@ public struct PinnedScheduleWidgetCircularView: View {
             case .noPinned:
                 NoPinSymbol()
             case .noSchedule:
-                NoScheduleView()
+                Text.noScheduleSymbol
             case .failed:
                 ScheduleRequestFailedSymbolView()
             case .pairs(_, []):
-                NoPairsView()
+                Text.noPairsSymbol
             case let .pairs(passed, upcoming):
                 let pairs = PairsToDisplay(
                     passed: passed,
