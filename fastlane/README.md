@@ -23,6 +23,14 @@ For _fastlane_ installation instructions, see [Installing _fastlane_](https://do
 
 Generate new localized screenshots
 
+### ios screenshots_watch
+
+```sh
+[bundle exec] fastlane ios screenshots_watch
+```
+
+Generate new localized screenshots for Watch App
+
 ### ios upload_screenshots
 
 ```sh

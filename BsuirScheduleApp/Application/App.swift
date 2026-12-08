@@ -44,7 +44,7 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
             #if DEBUG
             if isTestingEnabled {
                 $0.context = .preview
-                $0.date.now = Date(timeIntervalSince1970: 1699830000)
+                $0.date.now = Date(timeIntervalSince1970: 1_699_857_200)
                 $0.defaultAppStorage.set(["151003", "151005"], forKey: StorageKeys.favoriteGroupNamesKey)
                 $0.defaultAppStorage.set([504394, 500570], forKey: StorageKeys.favoriteLecturerIDsKey)
                 $0.defaultAppStorage.set(["group": ["name": "151004"]], forKey: StorageKeys.pinnedScheduleKey)
@@ -72,8 +72,6 @@ private extension AppDelegate {
         CommandLine.arguments.contains("enable-testing")
     }
 }
-
-
 
 #if DEBUG
 private struct DebugAppView: View {

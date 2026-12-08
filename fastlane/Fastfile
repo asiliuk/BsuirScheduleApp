@@ -48,6 +48,37 @@ platform :ios do
     )
   end
 
+  desc "Generate new localized screenshots for Watch App"
+  lane :screenshots_watch do
+    derived_data_path = "/tmp/BsuirDerivedData/"
+    scheme = "AppStoreSnapshotsWatchUITests"
+
+    devices = [
+      "Apple Watch Series 12 (46mm)",
+    ]
+
+    run_tests(
+      build_for_testing: true,
+      code_coverage: false,
+      output_files: "./test_output",
+      derived_data_path: derived_data_path,
+      scheme: scheme,
+      destination: "generic/platform=watchOS Simulator"
+    )
+
+    capture_screenshots(
+      devices: devices,
+      derived_data_path: derived_data_path,
+      languages: [
+        "en-US",
+        "ru-RU",
+        "uk-UA",
+      ],
+      scheme: scheme,
+      test_without_building: true
+    )
+  end
+
   desc "Upload screenshots to app store"
   lane :upload_screenshots do
     api_key = app_store_connect_api_key(
