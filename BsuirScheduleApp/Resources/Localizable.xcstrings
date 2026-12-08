@@ -5624,7 +5624,7 @@
       }
     },
     "screen.settings.whatsNew.3_5.ios26Design.subtitle" : {
-      "extractionState" : "stale",
+      "extractionState" : "manual",
       "localizations" : {
         "be" : {
           "stringUnit" : {
@@ -5653,7 +5653,7 @@
       }
     },
     "screen.settings.whatsNew.3_5.ios26Design.title" : {
-      "extractionState" : "stale",
+      "extractionState" : "manual",
       "localizations" : {
         "be" : {
           "stringUnit" : {
@@ -5682,7 +5682,7 @@
       }
     },
     "screen.settings.whatsNew.3_5.ipadLayout.subtitle" : {
-      "extractionState" : "stale",
+      "extractionState" : "manual",
       "localizations" : {
         "be" : {
           "stringUnit" : {
@@ -5711,7 +5711,7 @@
       }
     },
     "screen.settings.whatsNew.3_5.ipadLayout.title" : {
-      "extractionState" : "stale",
+      "extractionState" : "manual",
       "localizations" : {
         "be" : {
           "stringUnit" : {
@@ -5740,7 +5740,7 @@
       }
     },
     "screen.settings.whatsNew.3_5.safeIcons.subtitle" : {
-      "extractionState" : "stale",
+      "extractionState" : "manual",
       "localizations" : {
         "be" : {
           "stringUnit" : {
@@ -5769,7 +5769,7 @@
       }
     },
     "screen.settings.whatsNew.3_5.safeIcons.title" : {
-      "extractionState" : "stale",
+      "extractionState" : "manual",
       "localizations" : {
         "be" : {
           "stringUnit" : {
@@ -5798,7 +5798,7 @@
       }
     },
     "screen.settings.whatsNew.3_5.schedulePerf.subtitle" : {
-      "extractionState" : "stale",
+      "extractionState" : "manual",
       "localizations" : {
         "be" : {
           "stringUnit" : {
@@ -5827,7 +5827,7 @@
       }
     },
     "screen.settings.whatsNew.3_5.schedulePerf.title" : {
-      "extractionState" : "stale",
+      "extractionState" : "manual",
       "localizations" : {
         "be" : {
           "stringUnit" : {
@@ -5851,6 +5851,180 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Підвищено продуктивність екрану розкладу"
+          }
+        }
+      }
+    },
+    "screen.settings.whatsNew.3_7.layout.subtitle" : {
+      "extractionState" : "pasted",
+      "localizations" : {
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Падзелены экран для груп і выкладчыкаў і новая сетка раскладу на iOS і iPadOS 26."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Enjoy split views for groups and lecturers, and a new schedule grid on iOS and iPadOS 26."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Разделённый экран для групп и преподавателей и новая сетка расписания на iOS и iPadOS 26."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Розділений екран для груп і викладачів та нова сітка розкладу на iOS та iPadOS 26."
+          }
+        }
+      }
+    },
+    "screen.settings.whatsNew.3_7.layout.title" : {
+      "extractionState" : "pasted",
+      "localizations" : {
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Абноўлены інтэрфейс"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Refreshed Layout"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Обновлённый интерфейс"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Оновлений інтерфейс"
+          }
+        }
+      }
+    },
+    "screen.settings.whatsNew.3_7.quick_widget.subtitle" : {
+      "extractionState" : "pasted",
+      "localizations" : {
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Адкрывайце расклад адным дотыкам."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Open your schedule with a single tap."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Открывайте расписание одним касанием."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Відкривайте розклад одним дотиком."
+          }
+        }
+      }
+    },
+    "screen.settings.whatsNew.3_7.quick_widget.title" : {
+      "extractionState" : "pasted",
+      "localizations" : {
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Віджэт хуткага доступу"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quick Access Widget"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Виджет быстрого доступа"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Віджет швидкого доступу"
+          }
+        }
+      }
+    },
+    "screen.settings.whatsNew.3_7.watch.subtitle" : {
+      "extractionState" : "pasted",
+      "localizations" : {
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Расклад, экзамены і абранае цяпер проста на запясці."
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Check schedules and exams, and access your favorites right from your wrist."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Расписание, экзамены и избранное теперь прямо на запястье."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Розклад, іспити та обране тепер прямо на зап’ястку."
+          }
+        }
+      }
+    },
+    "screen.settings.whatsNew.3_7.watch.title" : {
+      "extractionState" : "pasted",
+      "localizations" : {
+        "be" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Праграма для Apple Watch"
+          }
+        },
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Watch App"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Приложение для Apple Watch"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Застосунок для Apple Watch"
           }
         }
       }

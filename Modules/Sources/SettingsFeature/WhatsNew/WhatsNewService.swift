@@ -68,6 +68,7 @@ private enum WhatsNewServiceKey: DependencyKey {
             #endif
         }(),
         whatsNewCollection: [
+            .version370,
             .version350,
             .version340,
             .version330,
