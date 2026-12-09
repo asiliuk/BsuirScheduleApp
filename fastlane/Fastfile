@@ -16,15 +16,14 @@
 default_platform(:ios)
 
 platform :ios do
-  desc "Generate new localized screenshots"
-  lane :screenshots do
+  desc "Generate new localized screenshots for iOS"
+  lane :screenshots_ios do
     derived_data_path = "/tmp/BsuirDerivedData/"
     scheme = "AppStoreSnapshotsUITests"
 
     devices = [
-      "iPhone 8 Plus", # 5.5" Display
-      "iPhone 17 Pro Max", # 6.7" Display
-      "iPad Pro (12.9-inch) (6th generation)",
+      "iPhone 17",                  # 6.3" Dynamic Island, 1206 x 2622 (required)
+      "iPad Pro 13-inch (M5)",      # 13" display, 2064 x 2752 (required for iPad)
     ]
 
     run_tests(
@@ -44,7 +43,8 @@ platform :ios do
         "uk-UA",
       ],
       scheme: scheme,
-      test_without_building: true
+      test_without_building: true,
+      clear_previous_screenshots: true
     )
   end
 
@@ -75,8 +75,15 @@ platform :ios do
         "uk-UA",
       ],
       scheme: scheme,
-      test_without_building: true
+      test_without_building: true,
+      clear_previous_screenshots: false
     )
+  end
+
+  desc "Generate iOS and watchOS screenshots"
+  lane :screenshots do
+    screenshots_ios    # first: clears old output
+    screenshots_watch  # second: adds watch images
   end
 
   desc "Upload screenshots to app store"
