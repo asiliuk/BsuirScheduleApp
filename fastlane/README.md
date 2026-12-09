@@ -39,6 +39,14 @@ Generate new localized screenshots for Watch App
 
 Generate iOS and watchOS screenshots
 
+### ios prepare_snapshots_for_upload
+
+```sh
+[bundle exec] fastlane ios prepare_snapshots_for_upload
+```
+
+
+
 ### ios upload_screenshots
 
 ```sh
