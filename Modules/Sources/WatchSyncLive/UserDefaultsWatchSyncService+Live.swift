@@ -18,6 +18,7 @@ private extension StorageKeys {
            favoriteGroupNamesKey,
            favoriteLecturerIDsKey,
            freeLoveHighScoreKey,
+           preferredSubgroupKey,
         ]
 
         let pairUIKeys = [pairFormAlwaysShowIconKey] + pairViewFormColorKeys

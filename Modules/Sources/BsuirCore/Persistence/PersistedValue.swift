@@ -72,6 +72,17 @@ extension PersistedValue {
         )
     }
 
+    public func mapWihCurrent<U>(
+        fromValue: @escaping (Value) -> U,
+        toValue: @escaping (U, Value) -> Value
+    ) -> PersistedValue<U> {
+        return PersistedValue<U>(
+            get: { fromValue(self.get()) },
+            set: { self.set(toValue($0, self.get())) },
+            accessTracker: accessTracker
+        )
+    }
+
     public func withPublisher() -> (persisted: PersistedValue, publisher:  AnyPublisher<Value, Never>) {
         let subject = CurrentValueSubject<Value, Never>(get())
         return (

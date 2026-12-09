@@ -56,6 +56,9 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
         @Dependency(\.productsService) var productsService
         productsService.load()
 
+        @Dependency(\.subgroupFilterService) var subgroupFilterService
+        subgroupFilterService.migrateIfNeeded()
+
         @Dependency(\.cloudSyncService) var cloudSyncService
         cloudSyncService.load()
 
