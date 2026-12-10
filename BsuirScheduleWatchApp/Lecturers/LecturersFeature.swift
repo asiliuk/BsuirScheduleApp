@@ -8,9 +8,10 @@ import ScheduleCore
 struct LecturersFeature {
     @ObservableState
     struct State {
-        var lecturerIdToOpen: Int?
         var lecturers: LoadingState<LoadedLecturersFeature.State> = .initial
         var path = StackState<ScheduleFeature.State>()
+
+        fileprivate var lecturerToOpen: (id: Int, initialDisplayType: ScheduleDisplayType?)?
     }
 
     enum Action {
@@ -24,9 +25,9 @@ struct LecturersFeature {
         Reduce { state, action in
             switch action {
             case .lecturers(.fetchFinished):
-                if let id = state.lecturerIdToOpen {
-                    state.lecturerIdToOpen = nil
-                    state.openLecturer(id: id)
+                if let (id, initialDisplayType) = state.lecturerToOpen {
+                    state.lecturerToOpen = nil
+                    state.openLecturer(id: id, initialDisplayType: initialDisplayType)
                 }
                 return .none
             case .lecturers(.loaded(.delegate(let action))):
@@ -58,16 +59,22 @@ extension LecturersFeature.State {
         path.removeAll()
     }
 
-    mutating func openLecturer(id: Int) {
+    mutating func openLecturer(id: Int, initialDisplayType: ScheduleDisplayType? = nil) {
         if let lecturer = lecturers.loaded?.lecturers[id: id] {
-            openLecturer(lecturer)
+            openLecturer(lecturer, initialDisplayType: initialDisplayType)
         } else {
-            lecturerIdToOpen = id
+            lecturerToOpen = (id, initialDisplayType)
         }
     }
 
-    mutating private func openLecturer(_ lecturer: Employee) {
+    mutating private func openLecturer(_ lecturer: Employee, initialDisplayType: ScheduleDisplayType?) {
         reset()
-        path.append(ScheduleFeature.State(source: .lector(lecturer), showMark: true))
+        path.append(
+            ScheduleFeature.State(
+                source: .lector(lecturer),
+                showMark: true,
+                initialDisplayType: initialDisplayType
+            )
+        )
     }
 }

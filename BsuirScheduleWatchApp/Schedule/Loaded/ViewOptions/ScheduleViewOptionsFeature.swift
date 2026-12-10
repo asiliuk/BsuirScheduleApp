@@ -11,11 +11,10 @@ struct ScheduleViewOptionsFeature {
 
         init(
             source: ScheduleSource,
-            hasSchedule: Bool,
-            hasExams: Bool,
+            displayType: ScheduleDisplayType,
             maxSubgroup: Int?
         ) {
-            self.displayType = !hasSchedule && hasExams ? .exams : .continuous
+            self.displayType = displayType
             self.subgroup = ScheduleSubgroupFeature.State(
                 source: source,
                 maxSubgroup: maxSubgroup

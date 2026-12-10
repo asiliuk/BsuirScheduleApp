@@ -51,8 +51,14 @@ extension GroupsFeature.State {
         path.removeAll()
     }
 
-    mutating func openGroup(name: String) {
+    mutating func openGroup(name: String, initialDisplayType: ScheduleDisplayType? = nil) {
         reset()
-        path.append(ScheduleFeature.State(source: .group(name: name), showMark: true))
+        path.append(
+            ScheduleFeature.State(
+                source: .group(name: name),
+                showMark: true,
+                initialDisplayType: initialDisplayType
+            )
+        )
     }
 }

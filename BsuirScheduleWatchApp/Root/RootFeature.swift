@@ -128,31 +128,43 @@ private extension RootFeature.State {
     }
 
     mutating func handleDeeplink(_ deeplink: Deeplink) {
-        // TODO: Handle `displayType` from deeplink
         switch deeplink {
-        case .pinned,
-            .group(pinned.schedule?.source.groupName, _),
-            .lector(pinned.schedule?.source.lector?.id, _):
+        case .pinned(let displayType),
+            .group(pinned.schedule?.source.groupName, let displayType),
+            .lector(pinned.schedule?.source.lector?.id, let displayType):
             selection = .pinned
             pinned.reset()
+            if let displayType = displayType?.scheduleDisplayType {
+                pinned.switchDisplayType(displayType)
+            }
         case .groups:
             selection = .groups
             groups.reset()
-        case .group(let name, _):
+        case .group(let name, let displayType):
             selection = .groups
-            groups.openGroup(name: name)
+            groups.openGroup(name: name, initialDisplayType: displayType?.scheduleDisplayType)
         case .lecturers:
             selection = .lecturers
             lecturers.reset()
-        case .lector(let id, _):
+        case .lector(let id, let displayType):
             selection = .lecturers
-            lecturers.openLecturer(id: id)
+            lecturers.openLecturer(id: id, initialDisplayType: displayType?.scheduleDisplayType)
         case .settings:
             selection = .settings
         case .premiumClub:
             break
         case .initialScreen:
             handleInitialSelection()
+        }
+    }
+}
+
+private extension ScheduleDeeplinkDisplayType {
+    var scheduleDisplayType: ScheduleDisplayType {
+        switch self {
+        case .continuous: .continuous
+        case .compact: .compact
+        case .exams: .exams
         }
     }
 }

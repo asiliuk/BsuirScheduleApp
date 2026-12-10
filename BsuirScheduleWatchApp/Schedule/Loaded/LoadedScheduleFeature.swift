@@ -23,7 +23,12 @@ struct LoadedScheduleFeature {
 
         @Shared var sharedNow: Date
 
-        init(source: ScheduleSource, response: ScheduleRequestResponse, showMark: Bool) {
+        init(
+            source: ScheduleSource,
+            response: ScheduleRequestResponse,
+            showMark: Bool,
+            initialDisplayType: ScheduleDisplayType?
+        ) {
             self.source = source
             self.response = response
 
@@ -53,10 +58,17 @@ struct LoadedScheduleFeature {
             )
             self.exams = exams
 
+            let displayType: ScheduleDisplayType = if let initialDisplayType {
+                initialDisplayType
+            } else if continuous.days.isEmpty, !exams.days.isEmpty {
+                .exams
+            } else {
+                .continuous
+            }
+
             self.viewOptions = ScheduleViewOptionsFeature.State(
                 source: source,
-                hasSchedule: !continuous.days.isEmpty,
-                hasExams: !exams.days.isEmpty,
+                displayType: displayType,
                 maxSubgroup: response.maxSubgroup
             )
 
@@ -132,6 +144,10 @@ struct LoadedScheduleFeature {
 extension LoadedScheduleFeature.State {
     mutating func reset() {
         updateRelevantPair()
+    }
+
+    mutating func switchDisplayType(_ displayType: ScheduleDisplayType) {
+        viewOptions.displayType = displayType
     }
 }
 

@@ -11,8 +11,16 @@ struct ScheduleFeature {
     @ObservableState
     struct State {
         var source: ScheduleSource
-        var showMark: Bool
         var schedule: LoadingState<LoadedScheduleFeature.State> = .initial
+
+        fileprivate let showMark: Bool
+        fileprivate let initialDisplayType: ScheduleDisplayType?
+
+        init(source: ScheduleSource, showMark: Bool, initialDisplayType: ScheduleDisplayType? = nil) {
+            self.source = source
+            self.showMark = showMark
+            self.initialDisplayType = initialDisplayType
+        }
     }
 
     enum Action {
@@ -48,7 +56,8 @@ struct ScheduleFeature {
             try await LoadedScheduleFeature.State(
                 source: state.source,
                 response: apiClient.schedule(source: state.source, refresh: refresh),
-                showMark: state.showMark
+                showMark: state.showMark,
+                initialDisplayType: state.initialDisplayType,
             )
         } loaded: {
             LoadedScheduleFeature()
@@ -80,5 +89,9 @@ private extension ScheduleFeature {
 extension ScheduleFeature.State {
     mutating func reset() {
         schedule.modify(\.loaded) { $0.reset() }
+    }
+
+    mutating func switchDisplayType(_ displayType: ScheduleDisplayType) {
+        schedule.modify(\.loaded) { $0.switchDisplayType(displayType) }
     }
 }

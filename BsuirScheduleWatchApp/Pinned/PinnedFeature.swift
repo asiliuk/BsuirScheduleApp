@@ -67,4 +67,8 @@ extension PinnedFeature.State {
     mutating func reset() {
         schedule?.reset()
     }
+
+    mutating func switchDisplayType(_ displayType: ScheduleDisplayType) {
+        schedule?.switchDisplayType(displayType)
+    }
 }
