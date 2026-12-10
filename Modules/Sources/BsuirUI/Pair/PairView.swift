@@ -142,7 +142,7 @@ public struct PairView<Details: View>: View {
 
                         VStack(alignment: .leading, spacing: 2) {
                             Text(interval)
-                                .font(.system(.footnote, design: .monospaced))
+                                .font(.footnote.monospaced())
                                 .widgetAccentable()
                             title
                             subtitle

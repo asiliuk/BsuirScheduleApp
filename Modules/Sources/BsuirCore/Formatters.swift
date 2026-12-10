@@ -30,6 +30,12 @@ extension FormatStyle where Self == Date.FormatStyle {
         return Date.FormatStyle(date: .numeric, time: .omitted)
     }
 
+    public static var extraCompactExamDay: Self {
+        return .dateTime
+            .day()
+            .month(.twoDigits)
+    }
+
     public static var widgetSmall: Self {
         return .dateTime
             .day()

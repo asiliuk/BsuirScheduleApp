@@ -32,9 +32,12 @@ struct OnlyExamsScheduleWidget: Widget {
         .systemSmall,
         .systemMedium,
         .systemLarge,
+        .accessoryRectangular,
     ]
     #elseif os(watchOS)
-    private let supportedFamilies: [WidgetFamily] = []
+    private let supportedFamilies: [WidgetFamily] = [
+        .accessoryRectangular,
+    ]
     #endif
 }
 
@@ -61,16 +64,18 @@ struct ExamsScheduleWidget: Widget {
         .systemSmall,
         .systemMedium,
         .systemLarge,
+        .accessoryRectangular,
     ]
     #elseif os(watchOS)
-    private let supportedFamilies: [WidgetFamily] = []
+    private let supportedFamilies: [WidgetFamily] = [
+        .accessoryRectangular,
+    ]
     #endif
 }
 
 struct ExamsScheduleWidgetEntryView: View {
     let entry: ExamsScheduleEntry
     @Environment(\.widgetFamily) var size
-    @Environment(\.showsWidgetContainerBackground) var showsWidgetBackground
 
     var body: some View {
         Group {
@@ -81,6 +86,8 @@ struct ExamsScheduleWidgetEntryView: View {
                 ExamsScheduleWidgetMediumView(config: entry.config)
             case .systemLarge:
                 ExamsScheduleWidgetLargeView(config: entry.config)
+            case .accessoryRectangular:
+                ExamsScheduleWidgetRectangularView(config: entry.config)
             default:
                 EmptyView()
             }
