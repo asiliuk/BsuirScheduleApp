@@ -10,8 +10,8 @@ struct QuickOpenAppWidget: Widget {
             QuickOpenAppWidgetView()
                 .widgetURL(deeplinkRouter.url(for: .initialScreen))
         }
-        .configurationDisplayName("widget.quickOpen.displayName")
-        .description("widget.quickOpen.description")
+        .configurationDisplayName(.widgetQuickOpenDisplayName)
+        .description(.widgetQuickOpenDescription)
         .supportedFamilies(supportedFamilies)
 
     }

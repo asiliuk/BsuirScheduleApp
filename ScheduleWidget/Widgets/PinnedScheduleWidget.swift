@@ -21,9 +21,9 @@ struct PinnedScheduleWidget: Widget {
         ) { entry in
             PinnedScheduleWidgetEntryView(entry: entry)
         }
-        .configurationDisplayName("widget.pinned.displayName")
+        .configurationDisplayName(.widgetPinnedDisplayName)
         .supportedFamilies(supportedFamilies)
-        .description("widget.pinned.description")
+        .description(.widgetPinnedDescription)
     }
 
     #if os(iOS)

@@ -89,6 +89,7 @@
       }
     },
     "widget.onlyExams.description" : {
+      "extractionState" : "manual",
       "localizations" : {
         "be" : {
           "stringUnit" : {
@@ -117,6 +118,7 @@
       }
     },
     "widget.onlyExams.displayName" : {
+      "extractionState" : "manual",
       "localizations" : {
         "be" : {
           "stringUnit" : {
@@ -145,6 +147,7 @@
       }
     },
     "widget.pinned.description" : {
+      "extractionState" : "manual",
       "localizations" : {
         "be" : {
           "stringUnit" : {
@@ -173,6 +176,7 @@
       }
     },
     "widget.pinned.displayName" : {
+      "extractionState" : "manual",
       "localizations" : {
         "be" : {
           "stringUnit" : {

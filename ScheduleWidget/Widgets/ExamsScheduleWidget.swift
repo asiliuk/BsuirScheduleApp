@@ -23,8 +23,8 @@ struct OnlyExamsScheduleWidget: Widget {
         }
         .supportedFamilies(supportedFamilies)
         .contentMarginsDisabled()
-        .configurationDisplayName("widget.onlyExams.displayName")
-        .description("widget.onlyExams.description")
+        .configurationDisplayName(.widgetOnlyExamsDisplayName)
+        .description(.widgetOnlyExamsDescription)
     }
 
     #if os(iOS)
@@ -55,8 +55,8 @@ struct ExamsScheduleWidget: Widget {
         }
         .supportedFamilies(supportedFamilies)
         .contentMarginsDisabled()
-        .configurationDisplayName("widget.exams.displayName")
-        .description("widget.exams.description")
+        .configurationDisplayName(.widgetExamsDisplayName)
+        .description(.widgetExamsDescription)
     }
 
     #if os(iOS)
