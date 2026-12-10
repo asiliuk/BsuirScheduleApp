@@ -8,15 +8,15 @@ struct NoScheduleView: View {
     }
 }
 
-extension Text {
-    static let noScheduleSymbol = Text(verbatim: "🧑‍🏫")
-}
-
 struct NoExamsView: View {
     var body: some View {
-        Text(.widgetScheduleNoExams)
+        combineTexts(.noExamsSymbol, Text(.widgetScheduleNoExams), separator: " ")
             .foregroundColor(.secondary)
             .frame(minWidth: 0, maxWidth: .infinity, minHeight: 0, maxHeight: .infinity)
     }
 }
 
+extension Text {
+    static let noScheduleSymbol = Text(verbatim: "🧑‍🏫")
+    static let noExamsSymbol = Text(verbatim: "🎓")
+}

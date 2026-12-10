@@ -1586,25 +1586,25 @@
         "be" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "🎓 Няма іспытаў"
+            "value" : "Няма іспытаў"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "🎓 No exams"
+            "value" : "No exams"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "🎓 Нет экзаменов"
+            "value" : "Нет экзаменов"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "🎓 Немає іспитів"
+            "value" : "Немає іспитів"
           }
         }
       }
