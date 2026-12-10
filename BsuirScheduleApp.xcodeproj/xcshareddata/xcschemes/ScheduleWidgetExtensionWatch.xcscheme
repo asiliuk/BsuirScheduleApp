@@ -84,11 +84,19 @@
          runnableDebuggingMode = "0">
          <BuildableReference
             BuildableIdentifier = "primary"
+            BlueprintIdentifier = "E6CFA77230BB6ADC00102EB3"
+            BuildableName = "ScheduleWidgetExtensionWatch.appex"
+            ReferencedContainer = "container:BsuirScheduleApp.xcodeproj">
+         </BuildableReference>
+      </BuildableProductRunnable>
+      <MacroExpansion>
+         <BuildableReference
+            BuildableIdentifier = "primary"
             BlueprintIdentifier = "E6F38CC830AF960200B303BF"
             BuildableName = "BsuirScheduleWatchApp.app"
             ReferencedContainer = "container:BsuirScheduleApp.xcodeproj">
          </BuildableReference>
-      </BuildableProductRunnable>
+      </MacroExpansion>
       <EnvironmentVariables>
          <EnvironmentVariable
             key = "_XCWidgetKind"

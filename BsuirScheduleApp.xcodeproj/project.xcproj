@@ -272,7 +272,6 @@
         },
       ],
     },
-    { "path": "/Users/antonsiliuk/Developer/BsuirScheduleApp/ScheduleWidgetExtension copy-Info.plist" },
   ],
   "targets": [
     {
@@ -482,7 +481,6 @@
         "SWIFT_EMIT_LOC_STRINGS": "YES",
         "SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY": "YES",
         "TARGETED_DEVICE_FAMILY": "4",
-        "WATCHOS_DEPLOYMENT_TARGET": "26.0",
       },
     }, {
       "name": "ScheduleWidgetExtensionWatch",
@@ -519,7 +517,7 @@
         "CODE_SIGN_ENTITLEMENTS": "ScheduleWidgetExtension.entitlements",
         "CODE_SIGN_IDENTITY": "Apple Development",
         "CODE_SIGN_STYLE": "Automatic",
-        "INFOPLIST_FILE": "ScheduleWidgetExtension copy-Info.plist",
+        "INFOPLIST_FILE": "ScheduleWidget/Info.plist",
         "LD_RUNPATH_SEARCH_PATHS": [
           "$(inherited)",
           "@executable_path/Frameworks",
@@ -566,7 +564,6 @@
         "SWIFT_VERSION": "5.0",
         "TARGETED_DEVICE_FAMILY": "4",
         "TEST_TARGET_NAME": "BsuirScheduleWatchApp",
-        "WATCHOS_DEPLOYMENT_TARGET": "27.2",
       },
     },
   ],
@@ -645,6 +642,7 @@
     "SWIFT_VERSION": "5.0",
     "TARGETED_DEVICE_FAMILY": "1,2",
     "VALIDATE_PRODUCT[config=Release]": "YES",
+    "WATCHOS_DEPLOYMENT_TARGET": "26.0",
   },
   "last-upgrade": "26.0",
   "last-swift-update": "27.2",
